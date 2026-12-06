@@ -59,9 +59,9 @@ const Hero = () => {
         <div className="hero-bottom-grid">
           <motion.div 
             className="hero-headline-col"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1 className="hero-statement-title">
               Building backend systems that work <span className="title-italic-accent">under real-world pressure.</span>
@@ -70,9 +70,9 @@ const Hero = () => {
 
           <motion.div 
             className="hero-details-col"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="hero-statement-desc">
               Pre-final-year Computer Science student at <strong>SKCT, Coimbatore</strong>. Specializing in <strong>Java, Spring Boot, React, and MySQL</strong>. I architect resilient microservices, high-concurrency pipelines, and clean transactional APIs.

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -57,28 +57,30 @@ function App() {
   };
 
   return (
-    <div className="page-wrapper">
-      {/* Welcome Preloader Screen */}
-      <AnimatePresence mode="wait">
-        {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
-      </AnimatePresence>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
+      <div className="page-wrapper">
+        {/* Welcome Preloader Screen */}
+        <AnimatePresence mode="wait">
+          {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
+        </AnimatePresence>
 
-      <CustomCursor />
-      <Navbar />
-      <main style={{ display: 'flex', flexDirection: 'column', gap: '7rem', paddingBottom: '0' }}>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <DSA />
-        <NPTELCertifications />
-        <Certifications />
-        <Contact />
-        <ThankYou />
-      </main>
-    </div>
+        <CustomCursor />
+        <Navbar />
+        <main style={{ display: 'flex', flexDirection: 'column', gap: '7rem', paddingBottom: '0' }}>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Education />
+          <DSA />
+          <NPTELCertifications />
+          <Certifications />
+          <Contact />
+          <ThankYou />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }
 

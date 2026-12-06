@@ -29,7 +29,7 @@ const Certifications = () => {
           </span>
         </div>
         {cert.url && (
-          <div style={{ color: 'var(--text-light)', flexShrink: 0 }}>
+          <div className="cert-external-icon">
             <ExternalLink size={16} />
           </div>
         )}
