@@ -374,8 +374,27 @@ section::after {
   background: radial-gradient(circle at 50% 25%, #fff1f2 0%, #f8fafc 70%);
 }
 
-[data-theme='light'] .navbar {
-  background: rgba(248, 250, 252, 0.85);
+[data-theme='light'] .navbar-pill {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(239, 68, 68, 0.2);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme='light'] .nav-brand-text,
+[data-theme='light'] .nav-link,
+[data-theme='light'] .social-nav-link,
+[data-theme='light'] .theme-toggle-btn,
+[data-theme='light'] .mobile-menu-toggle {
+  color: #0f172a;
+}
+
+[data-theme='light'] .btn-nav-hire {
+  color: var(--primary);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+[data-theme='light'] .btn-nav-hire:hover {
+  color: #ffffff;
 }
 
 [data-theme='light'] .stat-card,
