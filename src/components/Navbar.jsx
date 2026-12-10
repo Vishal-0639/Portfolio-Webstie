@@ -59,7 +59,7 @@ const Navbar = () => {
     { label: 'Skills', target: 'skills' },
     { label: 'Projects', target: 'projects' },
     { label: 'Experience', target: 'experience' },
-    { label: 'Certs', target: 'nptel' },
+    { label: 'Certificates', target: 'nptel' },
     { label: 'Contact', target: 'contact' }
   ];
 

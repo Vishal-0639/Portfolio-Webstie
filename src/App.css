@@ -596,6 +596,7 @@
   display: block;
   width: var(--arrow-len, 46px);
   height: 1.5px;
+  flex-shrink: 0;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(239, 68, 68, 0.92) 100%);
   transition: width 0.4s var(--ease-cinnamon), background 0.4s var(--ease-cinnamon);
 }
@@ -663,7 +664,7 @@
   max-width: 94vw;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 0 38px rgba(239, 68, 68, 0.24)) contrast(1.06);
+  filter: drop-shadow(0 0 34px rgba(239, 68, 68, 0.2));
 }
 
 @media (max-width: 768px) {

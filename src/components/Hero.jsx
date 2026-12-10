@@ -32,7 +32,7 @@ const ARROW_NAV_ITEMS = [
   { label: 'SKILLS', target: 'skills', left: '29%', top: '11%', angle: 56, lineLen: 48 },
   { label: 'PROJECTS', target: 'projects', left: '43%', top: '6.5%', angle: 82, lineLen: 42 },
   { label: 'EXPERIENCE', target: 'experience', left: '57%', top: '6.5%', angle: 98, lineLen: 42 },
-  { label: 'CERTS', target: 'nptel', left: '71%', top: '11%', angle: 124, lineLen: 48 },
+  { label: 'CERTIFICATES', target: 'nptel', left: '71%', top: '11%', angle: 124, lineLen: 48 },
   { label: 'CONTACT', target: 'contact', left: '84%', top: '21%', angle: 146, lineLen: 56 },
 ];
 
