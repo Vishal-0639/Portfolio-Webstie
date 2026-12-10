@@ -333,22 +333,35 @@
   position: absolute;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 14px rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.45);
+  will-change: transform, opacity;
 }
 
-/* Layer 1: Giant Display Typography Behind Portrait */
+.hero-star-particle.is-crimson {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.95), 0 0 18px rgba(220, 38, 38, 0.7);
+}
+
+/* Layer 1: Centered 3D Extruded Typography Behind Portrait */
 .hero-backdrop-word-wrapper {
   position: absolute;
-  top: 39%;
-  left: 50%;
-  width: 100%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  padding-bottom: 10vh;
   display: flex;
   justify-content: center;
   align-items: center;
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
+  perspective: 1000px;
+}
+
+.hero-backdrop-3d-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .hero-backdrop-word {
@@ -356,9 +369,9 @@
   justify-content: center;
   align-items: center;
   font-family: var(--font-title);
-  font-size: clamp(5.2rem, 19.5vw, 18.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
+  font-size: clamp(4.2rem, 15.8vw, 15.2rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   user-select: none;
   white-space: nowrap;
@@ -366,11 +379,17 @@
 
 .hero-backdrop-char {
   display: inline-block;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.56) 58%, rgba(239, 68, 68, 0.22) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 12px 35px rgba(220, 38, 38, 0.18));
+  color: #f4f4f5;
+  text-shadow:
+    0 2px 0 #dc2626,
+    0 4px 0 #b91c1c,
+    0 6px 0 #991b1b,
+    0 8px 0 #7f1d1d,
+    0 11px 0 #450a0a,
+    0 14px 0 #1f0505,
+    0 24px 45px rgba(0, 0, 0, 0.95),
+    0 0 55px rgba(239, 68, 68, 0.32);
+  will-change: transform, opacity;
 }
 
 /* Layer 2: Centered Sunglasses Portrait Cutout */
@@ -394,53 +413,97 @@
 }
 
 .hero-cutout-img {
-  height: min(76vh, 690px);
+  height: min(80vh, 720px);
   width: auto;
   max-width: 92vw;
   object-fit: contain;
   object-position: bottom center;
-  mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
-  filter: drop-shadow(0 0 38px rgba(239, 68, 68, 0.22)) contrast(1.06);
+  mask-image: linear-gradient(to bottom, #000000 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 74%, transparent 100%);
+  filter: drop-shadow(0 0 42px rgba(239, 68, 68, 0.25)) contrast(1.06);
 }
 
 .hero-bottom-vignette {
   position: absolute;
   inset: auto 0 0 0;
-  height: 42%;
-  background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.82) 38%, transparent 100%);
+  height: 36%;
+  background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.78) 42%, transparent 100%);
   pointer-events: none;
 }
 
 @media (max-width: 768px) {
   .hero-backdrop-word-wrapper {
-    top: 34%;
+    padding-bottom: 18vh;
   }
   .hero-backdrop-word {
-    font-size: clamp(4.2rem, 23vw, 7.5rem);
+    font-size: clamp(3.3rem, 19vw, 5.8rem);
   }
   .hero-cutout-img {
-    height: min(52vh, 430px);
-    margin-bottom: 13vh;
+    height: min(56vh, 450px);
+    margin-bottom: 10vh;
   }
 }
 
 .hero-khaled-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   min-height: calc(100vh - 8.75rem);
   max-width: 1400px;
   width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 3;
+  pointer-events: none;
+}
+
+.hero-bottom-minimal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  width: 100%;
+  padding-top: 1rem;
+  pointer-events: auto;
+}
+
+.hero-left-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.25rem;
+}
+
+.hero-sig-name {
+  font-family: var(--font-title);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.hero-sig-role {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--primary);
+  text-transform: uppercase;
 }
 
 @media (max-width: 768px) {
   .hero-khaled-container {
     min-height: calc(100vh - 8rem);
-    gap: 2rem;
+  }
+  .hero-bottom-minimal-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+  .hero-left-signature {
+    align-items: center;
+    text-align: center;
   }
 }
 
