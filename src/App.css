@@ -46,10 +46,68 @@
 .nav-brand-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   text-decoration: none;
   flex-shrink: 0;
   transition: transform 0.3s var(--ease-cinnamon);
+}
+
+.nav-brand-pill.nav-brand-logo-only {
+  padding: 0.15rem 0.35rem;
+}
+
+.hero-corner-brand.hero-corner-logo-pill {
+  padding: 0.42rem 0.85rem;
+}
+
+/* 3D Animated VD Logo */
+.logo-3d-scene {
+  perspective: 520px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.logo-3d-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: visible;
+}
+
+.logo-3d-depth-3 {
+  transform: translateZ(-5px);
+  filter: brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(5200%) hue-rotate(354deg) brightness(72%) contrast(115%);
+  opacity: 0.9;
+}
+
+.logo-3d-depth-2 {
+  transform: translateZ(-3.2px);
+  filter: brightness(0) saturate(100%) invert(18%) sepia(92%) saturate(6000%) hue-rotate(356deg) brightness(88%) contrast(110%);
+  opacity: 0.95;
+}
+
+.logo-3d-depth-1 {
+  transform: translateZ(-1.6px);
+  filter: brightness(0) saturate(100%) invert(32%) sepia(95%) saturate(6500%) hue-rotate(355deg) brightness(98%) contrast(108%);
+}
+
+.logo-3d-front {
+  transform: translateZ(3px);
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.48));
 }
 
 .nav-brand-pill:hover {
@@ -600,12 +658,12 @@
 }
 
 .hero-cutout-img {
-  height: min(82vh, 750px);
+  height: min(66vh, 600px);
   width: auto;
   max-width: 94vw;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 0 38px rgba(239, 68, 68, 0.22)) contrast(1.06);
+  filter: drop-shadow(0 0 38px rgba(239, 68, 68, 0.24)) contrast(1.06);
 }
 
 @media (max-width: 768px) {
@@ -616,7 +674,7 @@
     font-size: clamp(3.3rem, 19vw, 5.8rem);
   }
   .hero-cutout-img {
-    height: min(62vh, 490px);
+    height: min(50vh, 420px);
     margin-bottom: 0;
   }
 }

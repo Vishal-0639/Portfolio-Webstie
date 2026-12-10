@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
+import Logo3D from './Logo3D';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -68,9 +69,8 @@ const Navbar = () => {
       aria-label="Primary Navigation"
     >
       <div className="navbar-pill">
-        <a href="#home" className="nav-brand-pill" onClick={(e) => handleNavClick(e, 'home')} aria-label="Home">
-          <span className="nav-brand-dot"></span>
-          <span className="nav-brand-text">Vishal</span>
+        <a href="#home" className="nav-brand-pill nav-brand-logo-only" onClick={(e) => handleNavClick(e, 'home')} aria-label="Home">
+          <Logo3D size={24} />
         </a>
 
         {/* Desktop & Mobile Navigation Links */}

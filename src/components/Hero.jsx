@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
+import Logo3D from './Logo3D';
 
 // 55 smoothly falling & swaying particles + 24 twinkling stars (negative delay ensures immediate full-screen presence)
 const DRIFTING_PARTICLES = Array.from({ length: 55 }, (_, i) => {
@@ -153,10 +154,10 @@ const Hero = () => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="hero-corner-brand"
+          className="hero-corner-brand hero-corner-logo-pill"
+          aria-label="Home"
         >
-          <span className="nav-brand-dot"></span>
-          <span className="nav-brand-text">Vishal</span>
+          <Logo3D size={26} />
         </a>
 
         <div className="hero-corner-actions">
