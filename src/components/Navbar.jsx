@@ -4,6 +4,7 @@ import { portfolioData } from '../portfolioData';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showFloatingPill, setShowFloatingPill] = useState(false);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';
   });
@@ -12,6 +13,23 @@ const Navbar = () => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }, [theme]);
+
+  // Show normal floating pill navbar starting from Page 2 (past the Hero section)
+  useEffect(() => {
+    const handleScroll = () => {
+      const heroEl = document.getElementById('home');
+      const threshold = heroEl ? heroEl.offsetHeight * 0.58 : window.innerHeight * 0.58;
+      setShowFloatingPill(window.scrollY >= threshold);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -45,7 +63,10 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="navbar-floating-wrapper" aria-label="Primary Navigation">
+    <nav
+      className={`navbar-floating-wrapper ${showFloatingPill ? 'pill-visible' : 'pill-hero-hidden'}`}
+      aria-label="Primary Navigation"
+    >
       <div className="navbar-pill">
         <a href="#home" className="nav-brand-pill" onClick={(e) => handleNavClick(e, 'home')} aria-label="Home">
           <span className="nav-brand-dot"></span>
