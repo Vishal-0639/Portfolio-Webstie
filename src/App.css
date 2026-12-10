@@ -342,11 +342,55 @@
   box-shadow: 0 0 10px rgba(239, 68, 68, 0.95), 0 0 18px rgba(220, 38, 38, 0.7);
 }
 
+.hero-twinkle-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  will-change: transform, opacity;
+}
+
+.hero-twinkle-star.is-crimson {
+  background: #f87171;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+@keyframes hero-snow-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--p-opacity, 0.65);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 16px), 54vh, 0);
+  }
+  88% {
+    opacity: var(--p-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-star-twinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.4);
+  }
+}
+
 /* Layer 1: Centered 3D Extruded Typography Behind Portrait */
 .hero-backdrop-word-wrapper {
   position: absolute;
   inset: 0;
-  padding-bottom: 10vh;
+  padding-bottom: 24vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -433,7 +477,7 @@
 
 @media (max-width: 768px) {
   .hero-backdrop-word-wrapper {
-    padding-bottom: 18vh;
+    padding-bottom: 28vh;
   }
   .hero-backdrop-word {
     font-size: clamp(3.3rem, 19vw, 5.8rem);

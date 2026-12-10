@@ -3,27 +3,27 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 
-// Gentle falling/drifting particles inspired by Winter Hacks backdrop
-const DRIFTING_PARTICLES = [
-  { id: 1, left: '6%', size: 3, dur: 11, delay: 0, drift: 18, opacity: 0.75, crimson: false },
-  { id: 2, left: '12%', size: 2, dur: 14, delay: 2.5, drift: -14, opacity: 0.5, crimson: true },
-  { id: 3, left: '18%', size: 4, dur: 12.5, delay: 1.2, drift: 22, opacity: 0.65, crimson: false },
-  { id: 4, left: '25%', size: 2.5, dur: 16, delay: 4.1, drift: -18, opacity: 0.55, crimson: false },
-  { id: 5, left: '31%', size: 3, dur: 13, delay: 0.8, drift: 15, opacity: 0.7, crimson: true },
-  { id: 6, left: '38%', size: 2, dur: 15, delay: 3.3, drift: -12, opacity: 0.45, crimson: false },
-  { id: 7, left: '44%', size: 3.5, dur: 12, delay: 5.5, drift: 20, opacity: 0.6, crimson: false },
-  { id: 8, left: '52%', size: 2, dur: 17, delay: 1.7, drift: -20, opacity: 0.5, crimson: true },
-  { id: 9, left: '59%', size: 4, dur: 13.5, delay: 3.9, drift: 16, opacity: 0.72, crimson: false },
-  { id: 10, left: '65%', size: 2.5, dur: 14.5, delay: 0.4, drift: -15, opacity: 0.55, crimson: false },
-  { id: 11, left: '72%', size: 3, dur: 11.5, delay: 2.8, drift: 24, opacity: 0.75, crimson: true },
-  { id: 12, left: '78%', size: 2, dur: 16.5, delay: 4.9, drift: -16, opacity: 0.45, crimson: false },
-  { id: 13, left: '84%', size: 3.5, dur: 12.8, delay: 1.5, drift: 14, opacity: 0.68, crimson: false },
-  { id: 14, left: '91%', size: 2.5, dur: 15.2, delay: 3.1, drift: -22, opacity: 0.6, crimson: true },
-  { id: 15, left: '95%', size: 3, dur: 13.8, delay: 0.9, drift: 12, opacity: 0.58, crimson: false },
-  { id: 16, left: '15%', size: 2, dur: 18, delay: 6.2, drift: 16, opacity: 0.42, crimson: false },
-  { id: 17, left: '48%', size: 3, dur: 14.2, delay: 7.0, drift: -14, opacity: 0.62, crimson: false },
-  { id: 18, left: '68%', size: 2, dur: 15.8, delay: 5.2, drift: 18, opacity: 0.48, crimson: true },
-];
+// 55 smoothly falling & swaying particles + 24 twinkling stars (negative delay ensures immediate full-screen presence)
+const DRIFTING_PARTICLES = Array.from({ length: 55 }, (_, i) => {
+  const left = ((i * 19.7 + 3) % 96) + 2;
+  const size = 1.8 + (i % 4) * 0.85;
+  const dur = 9 + (i % 7) * 1.4;
+  const delay = -((i * 1.37) % dur);
+  const drift = (i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 6);
+  const opacity = 0.45 + (i % 4) * 0.14;
+  const crimson = i % 3 === 1;
+  return { id: i + 1, left: `${left.toFixed(1)}%`, size, dur, delay, drift, opacity, crimson };
+});
+
+const TWINKLING_STARS = Array.from({ length: 24 }, (_, i) => {
+  const left = ((i * 23.3 + 7) % 94) + 3;
+  const top = ((i * 17.9 + 6) % 72) + 4;
+  const size = 1.5 + (i % 3) * 0.8;
+  const dur = 3.2 + (i % 5) * 0.8;
+  const delay = -((i * 0.9) % dur);
+  const crimson = i % 4 === 0;
+  return { id: `star-${i}`, left: `${left.toFixed(1)}%`, top: `${top.toFixed(1)}%`, size, dur, delay, crimson };
+});
 
 const HERO_WORD = ['V', 'I', 'S', 'H', 'A', 'L'];
 
@@ -89,7 +89,7 @@ const Hero = () => {
         <div className="hero-horizon-glow" />
         <div className="hero-orbital-ring" />
         {DRIFTING_PARTICLES.map((p) => (
-          <motion.span
+          <span
             key={p.id}
             className={`hero-star-particle ${p.crimson ? 'is-crimson' : ''}`}
             style={{
@@ -97,17 +97,22 @@ const Hero = () => {
               top: '-4%',
               width: `${p.size}px`,
               height: `${p.size}px`,
+              '--drift-x': `${p.drift}px`,
+              '--p-opacity': p.opacity,
+              animation: `hero-snow-fall ${p.dur}s linear ${p.delay}s infinite`,
             }}
-            animate={{
-              y: ['0vh', '108vh'],
-              x: [0, p.drift, 0],
-              opacity: [0, p.opacity, p.opacity, 0],
-            }}
-            transition={{
-              duration: p.dur,
-              delay: p.delay,
-              repeat: Infinity,
-              ease: 'linear',
+          />
+        ))}
+        {TWINKLING_STARS.map((s) => (
+          <span
+            key={s.id}
+            className={`hero-twinkle-star ${s.crimson ? 'is-crimson' : ''}`}
+            style={{
+              left: s.left,
+              top: s.top,
+              width: `${s.size}px`,
+              height: `${s.size}px`,
+              animation: `hero-star-twinkle ${s.dur}s ease-in-out ${s.delay}s infinite`,
             }}
           />
         ))}
