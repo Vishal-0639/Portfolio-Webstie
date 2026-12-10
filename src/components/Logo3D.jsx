@@ -10,18 +10,24 @@ const Logo3D = ({ size = 28 }) => {
       <motion.div
         className="logo-3d-stage"
         animate={{
-          rotateY: [-20, 20, -20],
-          rotateX: [7, -7, 7],
+          rotateY: [0, 360],
+          rotateX: [6, -6, 6],
         }}
         transition={{
-          duration: 5.2,
-          repeat: Infinity,
-          ease: 'easeInOut',
+          rotateY: {
+            duration: 6,
+            repeat: Infinity,
+            ease: 'linear',
+          },
+          rotateX: {
+            duration: 4,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          },
         }}
         whileHover={{
-          rotateY: 360,
-          scale: 1.15,
-          transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+          scale: 1.18,
+          transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
         }}
         whileTap={{
           scale: 0.92,
