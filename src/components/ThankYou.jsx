@@ -1,10 +1,10 @@
 import React from 'react';
-import { Github, Linkedin, Instagram, Code } from 'lucide-react';
+import { Github, Linkedin, Instagram, Code, Film, Tv } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 
 const ThankYou = () => {
   const { name } = portfolioData.personalInfo;
-  const { github, linkedin, leetcode, instagram } = portfolioData.socialLinks;
+  const { github, linkedin, leetcode, instagram, letterboxd, serializd } = portfolioData.socialLinks;
 
   return (
     <section id="thankyou" className="thankyou-section">
@@ -64,6 +64,30 @@ const ThankYou = () => {
             title="LeetCode"
           >
             <Code size={20} />
+          </a>
+        )}
+        {letterboxd && (
+          <a
+            href={letterboxd}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="thankyou-social-btn"
+            aria-label="Letterboxd Profile"
+            title="Letterboxd"
+          >
+            <Film size={20} />
+          </a>
+        )}
+        {serializd && (
+          <a
+            href={serializd}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="thankyou-social-btn"
+            aria-label="Serializd Profile"
+            title="Serializd"
+          >
+            <Tv size={20} />
           </a>
         )}
       </div>

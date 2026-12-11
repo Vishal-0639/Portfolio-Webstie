@@ -14,6 +14,8 @@ export const portfolioData = {
     linkedin: "https://www.linkedin.com/in/vishal-dharsan-p-s",
     leetcode: "https://leetcode.com/u/Vizz76/",
     instagram: "https://www.instagram.com/_vishal76_/",
+    letterboxd: "https://letterboxd.com/Duh12/",
+    serializd: "https://www.serializd.com/user/Icanttype13",
     email: "vishaldhar1106@gmail.com",
   },
   aboutMe: {
@@ -132,15 +134,15 @@ export const portfolioData = {
       details: "Backend system automating onboarding, evaluation, and notification workflows across User, Application, Document, and Review modules."
     },
     {
-      id: "home-medicine-recommender",
-      title: "Home Medicine Recommender System",
-      description: "A rule-based, data-driven system recommending home medicines from user symptoms via an NLP analysis pipeline.",
-      technologies: ["Python", "Machine Learning", "NLP", "Dataset Processing"],
-      image: "/projects/homemed.jpg",
-      github: "https://github.com/Vishal-0639",
+      id: "resuforge-ai",
+      title: "ResuForge AI",
+      description: "An AI-powered ATS Resume Builder web application designed to help users create professional, ATS-friendly resumes with intelligent optimization and clean formatting.",
+      technologies: ["React", "Vite", "Java", "Spring Boot", "PostgreSQL"],
+      image: "/projects/resuforge.png",
+      github: "https://github.com/Vishal-0639/ResuForge-AI",
       demo: "",
       status: "in-development",
-      details: "Parses user symptoms and queries an NLP-driven recommender database to suggest safe, common home remedies and dosages."
+      details: "Currently in active development: full-stack ATS resume builder combining a modern React/Vite editor with planned Java, Spring Boot, and PostgreSQL backend services."
     }
   ],
   dsa: {
