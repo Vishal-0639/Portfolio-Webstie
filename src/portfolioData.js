@@ -138,7 +138,7 @@ export const portfolioData = {
       title: "ResuForge AI",
       description: "An AI-powered ATS Resume Builder web application designed to help users create professional, ATS-friendly resumes with intelligent optimization and clean formatting.",
       technologies: ["React", "Vite", "Java", "Spring Boot", "PostgreSQL"],
-      image: "/projects/resuforge.png",
+      image: "/projects/resuforge.jpg",
       github: "https://github.com/Vishal-0639/ResuForge-AI",
       demo: "",
       status: "in-development",
