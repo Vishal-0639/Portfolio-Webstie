@@ -50,7 +50,7 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
     { label: 'About', target: 'about' },
     { label: 'Skills', target: 'skills' },
     { label: 'Experience', target: 'experience' },
-    { label: 'Certificates', target: 'certifications' },
+    { label: 'Certificates', target: 'nptel' },
     { label: 'Contact', target: 'contact' }
   ];
 

@@ -1,62 +1,133 @@
-import { useState } from 'react';
-import { ArrowUpRight, Award, Trophy } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Award, ExternalLink, Trophy } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
-import NPTELCertificate from './NPTELCertifications';
 
-const { certifications, nptelCertifications } = portfolioData;
-const courses = nptelCertifications.map(course => ({ ...course, type: 'nptel' }));
-const all = [...courses, ...certifications];
-const groups = {
-  Featured: all.filter(item => item.featured),
-  NPTEL: courses,
-  Certificates: certifications.filter(item => item.type !== 'participation'),
-  Events: certifications.filter(item => item.type === 'participation'),
-  All: all,
-};
+const Certifications = () => {
+  const certList = portfolioData.certifications;
+  const nptelCount = portfolioData.nptelCertifications?.length || 0;
+  const totalCount = certList.length + nptelCount;
 
-function Credential({ item }) {
-  if (item.type === 'nptel') return <NPTELCertificate course={item} />;
-  const Icon = item.type === 'participation' ? Trophy : Award;
-  const content = (
-    <>
-      <Icon size={22} />
-      <div>
-        <h3>{item.title}</h3>
-        <p>{[item.issuer, item.date].filter(Boolean).join(' · ')}</p>
-        {item.badge && <strong>{item.badge}</strong>}
-      </div>
-    </>
-  );
-  if (!item.url) return <article className="credential">{content}</article>;
+  const coreCerts = certList.filter((cert) => cert.type !== 'participation');
+  const participationCerts = certList.filter((cert) => cert.type === 'participation');
+
+  const renderCertCard = (cert, index, isParticipation = false) => {
+    const CardContent = (
+      <>
+        <div className={`cert-icon-wrapper ${isParticipation ? 'participation-icon' : ''}`}>
+          {isParticipation ? <Trophy size={22} /> : <Award size={24} />}
+        </div>
+        <div className="cert-info">
+          <div className="cert-title-row">
+            <h3 className="cert-title">{cert.title}</h3>
+            {cert.badge && (
+              <span className="cert-participation-badge">{cert.badge}</span>
+            )}
+          </div>
+          <span className="cert-issuer">
+            {cert.issuer} {cert.date && `• ${cert.date}`}
+          </span>
+        </div>
+        {cert.url && (
+          <div className="cert-external-icon">
+            <ExternalLink size={16} />
+          </div>
+        )}
+      </>
+    );
+
+    if (cert.url) {
+      return (
+        <motion.a
+          key={index}
+          href={cert.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`cert-card ${isParticipation ? 'cert-card-participation' : ''}`}
+          title={`View ${cert.title} certificate`}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.5, delay: (index % 6) * 0.07 }}
+          whileHover={{ y: -6, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          {CardContent}
+        </motion.a>
+      );
+    }
+
+    return (
+      <motion.div
+        key={index}
+        className={`cert-card ${isParticipation ? 'cert-card-participation' : ''}`}
+        style={{ cursor: 'default' }}
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 0.5, delay: (index % 6) * 0.07 }}
+        whileHover={{ y: -6, scale: 1.02 }}
+      >
+        {CardContent}
+      </motion.div>
+    );
+  };
+
   return (
-    <a className="credential" href={item.url} target="_blank" rel="noopener noreferrer">
-      {content}
-      <ArrowUpRight size={18} />
-    </a>
-  );
-}
+    <section id="certifications">
+      <motion.div
+        className="section-title-container"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 0.6 }}
+      >
+        <div className="section-title-header-row">
+          <div>
+            <span className="section-subtitle">Verified achievements</span>
+            <h2>Certifications</h2>
+          </div>
+          <div
+            className="certs-counter-badge total-counter-badge"
+            title={`${totalCount} Total Verified Credentials (${coreCerts.length} Certifications + ${nptelCount} NPTEL + ${participationCerts.length} Participations)`}
+          >
+            <span className="certs-counter-number">{totalCount}</span>
+            <span className="certs-counter-label">Total Credentials & Honors</span>
+          </div>
+        </div>
+      </motion.div>
 
-export default function Certifications() {
-  const [filter, setFilter] = useState('Featured');
-  const results = groups[filter];
-  return (
-    <section id="certifications" aria-labelledby="credentials-heading">
-      <div className="section-title-container">
-        <span className="section-subtitle">Courses &amp; events</span>
-        <h2 id="credentials-heading">Credentials</h2>
+      {/* Primary Technical & Academic Certifications */}
+      <div className="certs-grid">
+        {coreCerts.map((cert, index) => renderCertCard(cert, index, false))}
       </div>
-      <div className="credential-filters" role="group" aria-label="Filter credentials">
-        {Object.entries(groups).map(([name, entries]) => (
-          <button type="button" key={name} onClick={() => setFilter(name)}
-            aria-pressed={name === filter} aria-controls="credential-list">
-            {name} <span>{entries.length}</span>
-          </button>
-        ))}
-      </div>
-      <p className="sr-only" role="status">{filter} · {results.length} results</p>
-      <div className="credential-grid" id="credential-list">
-        {results.map(item => <Credential key={item.title} item={item} />)}
-      </div>
+
+      {/* Down Low: Hackathons, Symposiums & Event Participation */}
+      {participationCerts.length > 0 && (
+        <div className="participation-section-divider">
+          <motion.div
+            className="participation-header-row"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.6 }}
+          >
+            <div>
+              <span className="participation-subheading">HACKATHONS & SYMPOSIUMS</span>
+              <h3 className="participation-heading">Event Participation & Appreciation</h3>
+            </div>
+            <div className="participation-count-chip">
+              {participationCerts.length} Event Recognitions
+            </div>
+          </motion.div>
+
+          <div className="certs-grid participation-grid">
+            {participationCerts.map((cert, index) => renderCertCard(cert, index, true))}
+          </div>
+        </div>
+      )}
     </section>
   );
-}
+};
+
+export default Certifications;

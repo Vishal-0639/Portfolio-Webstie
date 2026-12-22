@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import IntroPlayer from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -9,6 +9,7 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Education from './components/Education';
 import DSA from './components/DSA';
+import NPTELCertifications from './components/NPTELCertifications';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import ThankYou from './components/ThankYou';
@@ -32,7 +33,7 @@ function App() {
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
-    const target = document.getElementById(hash === 'nptel' ? 'certifications' : hash);
+    const target = document.getElementById(hash);
     if (!target) return;
     // The title font can change line wrapping throughout this long page.
     target.scrollIntoView({ behavior: 'instant' });
@@ -74,7 +75,9 @@ function App() {
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
       <div className="page-wrapper">
-        {introOpen && <IntroPlayer onClose={() => setIntroOpen(false)} />}
+        <AnimatePresence>
+          {introOpen && <IntroPlayer onClose={() => setIntroOpen(false)} />}
+        </AnimatePresence>
         <CustomCursor />
         <Navbar {...controls} />
         <main>
@@ -85,6 +88,7 @@ function App() {
           <Experience />
           <Education />
           <DSA />
+          <NPTELCertifications />
           <Certifications />
           <Contact />
           <ThankYou />

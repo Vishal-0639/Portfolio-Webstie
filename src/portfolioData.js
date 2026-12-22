@@ -139,19 +139,6 @@ export const portfolioData = {
       endpoints: ["POST /applications", "POST /documents/application/{applicationId}", "POST /reviews/application/{applicationId}", "GET /applications/my"]
     },
     {
-      id: "milzo",
-      title: "MILZO",
-      label: "Internship · Knite Infotech",
-      description: "A milk delivery management system I worked on during my full-stack internship. I contributed to the database schema, REST endpoints and responsive screens.",
-      technologies: ["Java", "Spring Boot", "REST APIs", "Git"],
-      github: "https://github.com/Vishal-0639/MILZO",
-      study: [
-        { heading: "The challenge", text: "How do you keep delivery records consistent from the database to the client screen?" },
-        { heading: "My contribution", text: "I worked across the database, Spring Boot services and client interface. That meant deciding which fields to store, how the API should expose them and how to display them on smaller screens." },
-        { heading: "Team workflow", text: "I collaborated with the development team in sprints and used Git to share changes to the application modules." }
-      ]
-    },
-    {
       id: "resuforge-ai",
       title: "ResuForge AI",
       label: "In development",
@@ -181,7 +168,6 @@ export const portfolioData = {
   certifications: [
     {
       title: "AWS Networking Basics",
-      featured: true,
       issuer: "AWS Training & Certification",
       date: "Jul 2026",
       url: ""
@@ -194,7 +180,6 @@ export const portfolioData = {
     },
     {
       title: "Database Structures and Management with MySQL",
-      featured: true,
       issuer: "Meta (via Coursera)",
       date: "Apr 2025",
       url: "https://coursera.org/verify/5U220UQOTJLK"
@@ -225,14 +210,12 @@ export const portfolioData = {
     },
     {
       title: "Oracle Java Foundations",
-      featured: true,
       issuer: "Oracle",
       date: "Aug 2026",
       url: ""
     },
     {
       title: "Data Structures and Algorithms",
-      featured: true,
       issuer: "Infosys Springboard",
       date: "Feb 2025",
       url: "https://verify.onwingspan.com"
