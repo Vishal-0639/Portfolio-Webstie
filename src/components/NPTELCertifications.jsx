@@ -10,9 +10,9 @@ const NPTELCertifications = () => {
     <section id="nptel" className="nptel-section">
       <motion.div
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <div className="section-title-header-row">
@@ -36,10 +36,10 @@ const NPTELCertifications = () => {
             <motion.div
               key={index}
               className={`nptel-card ${isTopper ? 'featured-topper' : ''} ${hasScore ? 'has-score' : ''}`}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: (index % 5) * 0.08 }}
+              viewport={{ once: true, margin: '48px 0px' }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
               whileHover={{ y: -6, scale: 1.015 }}
             >
               <div className="nptel-card-header">

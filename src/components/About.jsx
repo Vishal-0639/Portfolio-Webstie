@@ -11,9 +11,9 @@ const About = () => {
     <section id="about">
       <motion.div 
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">CREATIVE PORTFOLIO</span>
@@ -26,7 +26,7 @@ const About = () => {
           className="about-title-block"
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: '48px 0px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <h3 className="about-huge-header">
@@ -45,7 +45,7 @@ const About = () => {
           className="about-image-badge-wrapper"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: '48px 0px' }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
           <img loading="lazy"
@@ -72,10 +72,10 @@ const About = () => {
               <motion.div 
                 key={stat.label}
                 className="stat-card"
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: 0.1 * idx }}
+                viewport={{ once: true, margin: '48px 0px' }}
+                transition={{ duration: 0.5, delay: 0.055 * idx }}
                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
               >
                 <div className="stat-label">

@@ -1,4 +1,4 @@
-import React from 'react';
+import { motion } from 'framer-motion';
 import { Github, Linkedin, Instagram, Code, Film, Tv } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 
@@ -7,7 +7,11 @@ const ThankYou = () => {
   const { github, linkedin, leetcode, instagram, letterboxd, serializd } = portfolioData.socialLinks;
 
   return (
-    <section id="thankyou" className="thankyou-section">
+    <motion.section id="thankyou" className="thankyou-section"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+    >
       <div className="thankyou-title-block">
         <h2 className="thankyou-title">THANK YOU</h2>
         <span className="thankyou-year">{new Date().getFullYear()}</span>
@@ -95,7 +99,7 @@ const ThankYou = () => {
       <div className="thankyou-footer">
         <p>&copy; {new Date().getFullYear()} {name}. All rights reserved.</p>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

@@ -7,14 +7,15 @@
   width: max-content;
   max-width: calc(100vw - 2rem);
   z-index: 1000;
-  transition: opacity 0.45s var(--ease-cinnamon), transform 0.45s var(--ease-cinnamon);
+  transition: opacity .32s ease, transform .45s var(--ease-cinnamon), visibility 0s;
 }
 
 @media (min-width: 981px) {
   .navbar-floating-wrapper.pill-hero-hidden {
     opacity: 0;
     pointer-events: none;
-    transform: translate(-50%, -26px) scale(0.95);
+    transform: translate(-50%, -14px) scale(.98);
+    transition-delay: 0s, 0s, .32s;
   }
   .navbar-floating-wrapper.pill-visible {
     opacity: 1;
@@ -292,8 +293,7 @@
   height: min(520px, 65vh);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.28) 0%, rgba(185, 28, 28, 0.12) 45%, transparent 72%);
-  filter: blur(55px);
+  background: radial-gradient(ellipse closest-side, rgba(239, 68, 68, 0.23), rgba(185, 28, 28, 0.1) 54%, transparent 100%);
   animation: hero-nebula-breathe 7s ease-in-out infinite;
 }
 
@@ -796,8 +796,7 @@
   border: 1px solid var(--border-color);
   text-align: left;
   transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.45s var(--ease-cinnamon),
-              transform 0.45s var(--ease-cinnamon);
+              box-shadow 0.45s var(--ease-cinnamon);
 }
 
 .stat-card::before {
@@ -875,8 +874,7 @@
   border: 1px solid var(--border-color);
   padding: 2rem 1.5rem;
   transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.45s var(--ease-cinnamon),
-              transform 0.45s var(--ease-cinnamon);
+              box-shadow 0.45s var(--ease-cinnamon);
   text-align: left;
 }
 
@@ -955,7 +953,7 @@
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-main);
-  transition: color 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s var(--ease-cinnamon);
+  transition: color .35s ease;
 }
 
 .skills-category:hover .skill-item,
@@ -965,7 +963,6 @@
 
 .skill-item:hover {
   color: #ffffff;
-  transform: translateX(4px);
 }
 
 .skill-icon-wrapper {
@@ -1113,8 +1110,7 @@
   border-radius: var(--border-radius-md);
   text-align: left;
   transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.45s var(--ease-cinnamon),
-              transform 0.45s var(--ease-cinnamon);
+              box-shadow 0.45s var(--ease-cinnamon);
 }
 
 .timeline-content::before {
@@ -1242,7 +1238,7 @@
   align-items: center;
   gap: 1.25rem;
   text-align: left;
-  transition: all var(--transition-normal);
+  transition: border-color .3s ease, box-shadow .3s ease;
 }
 
 .dsa-statement-box:hover {
@@ -1279,7 +1275,7 @@
   padding: 2.25rem;
   margin-top: 2.5rem;
   text-align: left;
-  transition: all var(--transition-fast);
+  transition: border-color .3s ease, box-shadow .3s ease;
 }
 
 .dsa-leetcode-box:hover {
@@ -1441,7 +1437,7 @@
 .leetcode-bar {
   height: 100%;
   border-radius: 3px;
-  transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: left center;
 }
 
 .easy-bar { background-color: #00b8a9; }
@@ -1709,71 +1705,6 @@
   padding-bottom: 0.5rem;
   letter-spacing: 1px;
 }
-
-/* Staggered Spring Reveal Animations (inspired by Sajan Shrestha Framer website) */
-section .section-title-container,
-section .about-huge-header,
-section .hero-meta-row,
-section .hero-giant-word-container,
-section .hero-content-details,
-section .about-image-badge-wrapper,
-section .about-text,
-section .stat-card,
-section .skills-category,
-section .qual-image-badge-wrapper,
-section .qualification-tabs,
-section .timeline-item,
-section .dsa-leetcode-box,
-section .contact-info,
-section .contact-form,
-section .thankyou-meta-row,
-section .thankyou-title-block,
-section .thankyou-subtitle,
-section .thankyou-socials {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s var(--ease-cinnamon),
-              transform 0.65s var(--ease-cinnamon);
-}
-
-section.scene-active .section-title-container,
-section.scene-active .about-huge-header,
-section.scene-active .hero-meta-row,
-section.scene-active .hero-giant-word-container,
-section.scene-active .hero-content-details,
-section.scene-active .about-image-badge-wrapper,
-section.scene-active .about-text,
-section.scene-active .stat-card,
-section.scene-active .skills-category,
-section.scene-active .qual-image-badge-wrapper,
-section.scene-active .qualification-tabs,
-section.scene-active .timeline-item,
-section.scene-active .dsa-leetcode-box,
-section.scene-active .contact-info,
-section.scene-active .contact-form,
-section.scene-active .thankyou-meta-row,
-section.scene-active .thankyou-title-block,
-section.scene-active .thankyou-subtitle,
-section.scene-active .thankyou-socials {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Stagger reveals */
-section.scene-active .stat-card:nth-child(1) { transition-delay: 0.1s; }
-section.scene-active .stat-card:nth-child(2) { transition-delay: 0.2s; }
-section.scene-active .stat-card:nth-child(3) { transition-delay: 0.3s; }
-section.scene-active .stat-card:nth-child(4) { transition-delay: 0.4s; }
-
-section.scene-active .skills-category:nth-child(1) { transition-delay: 0.1s; }
-section.scene-active .skills-category:nth-child(2) { transition-delay: 0.2s; }
-section.scene-active .skills-category:nth-child(3) { transition-delay: 0.3s; }
-section.scene-active .skills-category:nth-child(4) { transition-delay: 0.4s; }
-section.scene-active .skills-category:nth-child(5) { transition-delay: 0.5s; }
-
-
-section.scene-active .timeline-item:nth-child(1) { transition-delay: 0.1s; }
-section.scene-active .timeline-item:nth-child(2) { transition-delay: 0.25s; }
 
 /* Landing screen */
 .hero-khaled-container {
@@ -2048,8 +1979,7 @@ body:has(.intro-player[open]) .pointer-dot { display: none; }
   gap: 1.5rem;
   text-align: left;
   transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.45s var(--ease-cinnamon),
-              transform 0.45s var(--ease-cinnamon);
+              box-shadow 0.45s var(--ease-cinnamon);
   text-decoration: none;
   color: inherit;
 }
@@ -2335,8 +2265,7 @@ body:has(.intro-player[open]) .pointer-dot { display: none; }
   gap: 1.25rem;
   text-align: left;
   transition: border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.45s var(--ease-cinnamon),
-              transform 0.45s var(--ease-cinnamon);
+              box-shadow 0.45s var(--ease-cinnamon);
   position: relative;
   overflow: hidden;
 }
@@ -2587,7 +2516,6 @@ body:has(.intro-player[open]) .pointer-dot { display: none; }
 .form-input { border-color: color-mix(in srgb, var(--text-title) 24%, transparent); }
 :focus-visible { outline: 3px solid #ff6464; outline-offset: 4px; }
 :where(a, button, summary, input, textarea) { scroll-margin-block: 90px; }
-section:focus-within { opacity: 1; }
 [data-theme=light] .nav-menu.active { background: #fff; }
 [data-theme=light] .section-subtitle, [data-theme=light] .work-label span { color: #bd2026; }
 @media (min-width: 981px) {
@@ -2664,6 +2592,52 @@ section:focus-within { opacity: 1; }
   .hero-sig-role { gap: .25rem; }
   .work-label { font-size: .68rem; }
 }
+/* Keep continuous motion on compositor-friendly properties. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cutout-img { animation: portrait-drift 6s ease-in-out infinite; }
+  .logo-3d-stage { animation: logo-turn 7s linear infinite; }
+  .logo-3d-scene { transition: scale .3s var(--ease-cinnamon); }
+  .logo-3d-scene:hover { scale: 1.1; }
+  .hero-khaled-section[data-paused] :is(.hero-cosmic-backdrop *, .hero-cutout-img, .logo-3d-stage),
+  body:has(.intro-player[open]) :is(.hero-cosmic-backdrop *, .hero-cutout-img, .logo-3d-stage) {
+    animation-play-state: paused !important;
+  }
+  .project-notes summary svg { transition: transform .3s var(--ease-cinnamon); }
+  @supports (interpolate-size: allow-keywords) {
+    .project-notes { interpolate-size: allow-keywords; }
+    .project-notes::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size .42s var(--ease-cinnamon), opacity .24s ease, content-visibility .42s allow-discrete;
+    }
+    .project-notes[open]::details-content { block-size: auto; opacity: 1; }
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero-backdrop-word-wrapper {
+      animation: word-depth linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 65svh;
+    }
+  }
+}
+@media (min-width: 981px) {
+  .pill-hero-hidden .logo-3d-stage { animation-play-state: paused; }
+}
+@keyframes portrait-drift {
+  0%, 100% { transform: translateY(9px); }
+  50% { transform: translateY(4px); }
+}
+@keyframes word-depth {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(13%); opacity: .35; }
+}
+@keyframes logo-turn {
+  from { transform: rotateX(5deg) rotateY(0deg); }
+  50% { transform: rotateX(-5deg) rotateY(180deg); }
+  to { transform: rotateX(5deg) rotateY(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -2677,5 +2651,6 @@ section:focus-within { opacity: 1; }
     transform: none !important;
   }
   .hero-star-particle { display: none; }
+  .work-row, .thankyou-section, .cert-card, .nptel-card { opacity: 1 !important; transform: none !important; }
   .logo-3d-stage, .hero-backdrop-3d-stage, .hero-portrait-stage, .hero-cutout-img { transform: none !important; }
 }

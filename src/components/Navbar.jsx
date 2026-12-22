@@ -28,21 +28,14 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
     };
   }, [isMenuOpen]);
 
-  // Show normal floating pill navbar starting from Page 2 (past the Hero section)
+  // Reveal the floating navigation when 42% of the hero remains visible.
   useEffect(() => {
-    const handleScroll = () => {
-      const heroEl = document.getElementById('home');
-      const threshold = heroEl ? heroEl.offsetHeight * 0.58 : window.innerHeight * 0.58;
-      setShowFloatingPill(window.scrollY >= threshold);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
+    const hero = document.getElementById("home");
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowFloatingPill(entry.intersectionRatio < 0.42);
+    }, { threshold: 0.42 });
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   const menuItems = [

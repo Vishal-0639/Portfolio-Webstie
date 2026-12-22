@@ -19,7 +19,8 @@ export default function IntroPlayer({ onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: reduceMotion ? 0 : .18 } }}
       exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : {
-        y: '-100%', transition: { duration: .6, ease: [.76, 0, .24, 1] }
+        y: '-100%',
+        transition: { duration: .72, ease: [.65, 0, .22, 1] }
       }}
       onCancel={event => { event.preventDefault(); onClose(); }}
     >

@@ -45,10 +45,10 @@ const Certifications = () => {
           rel="noopener noreferrer"
           className={`cert-card ${isParticipation ? 'cert-card-participation' : ''}`}
           title={`View ${cert.title} certificate`}
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5, delay: (index % 6) * 0.07 }}
+          viewport={{ once: true, margin: '48px 0px' }}
+          transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
           whileHover={{ y: -6, scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
@@ -62,10 +62,10 @@ const Certifications = () => {
         key={index}
         className={`cert-card ${isParticipation ? 'cert-card-participation' : ''}`}
         style={{ cursor: 'default' }}
-        initial={{ opacity: 0, y: 25 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.5, delay: (index % 6) * 0.07 }}
+        viewport={{ once: true, margin: '48px 0px' }}
+        transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
         whileHover={{ y: -6, scale: 1.02 }}
       >
         {CardContent}
@@ -77,9 +77,9 @@ const Certifications = () => {
     <section id="certifications">
       <motion.div
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <div className="section-title-header-row">
@@ -107,9 +107,9 @@ const Certifications = () => {
         <div className="participation-section-divider">
           <motion.div
             className="participation-header-row"
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
+            viewport={{ once: true, margin: '48px 0px' }}
             transition={{ duration: 0.6 }}
           >
             <div>

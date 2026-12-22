@@ -142,14 +142,14 @@ export const portfolioData = {
       id: "resuforge-ai",
       title: "ResuForge AI",
       label: "In development",
-      description: "A résumé builder for job seekers who want to tailor their experience to a role while keeping the document easy for applicant tracking systems to read.",
+      description: "A resume builder for job seekers who want to tailor their experience to a role while keeping the document easy for applicant tracking systems to read.",
       technologies: ["React", "Vite"],
       image: "/projects/resuforge.jpg",
       github: "https://github.com/Vishal-0639/ResuForge-AI",
       study: [
-        { heading: "The challenge", text: "Changing résumé content for each application can mean repeating the same formatting work." },
+        { heading: "The challenge", text: "Changing resume content for each application can mean repeating the same formatting work." },
         { heading: "Current focus", text: "I’m building the editor in React and Vite. My goal is to let people revise their experience without rebuilding the layout each time." },
-        { heading: "Planned work", text: "The next steps are a Java and Spring Boot service, PostgreSQL storage and AI suggestions for tailoring résumé text." }
+        { heading: "Planned work", text: "The next steps are a Java and Spring Boot service, PostgreSQL storage and AI suggestions for tailoring resume text." }
       ]
     }
   ],

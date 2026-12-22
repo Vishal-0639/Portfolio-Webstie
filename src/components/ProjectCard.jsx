@@ -1,9 +1,14 @@
+import { motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
 
 export default function ProjectCard({ project, number }) {
   const { id, title, description, technologies, image, github, demo, label, study } = project;
   return (
-    <article className="work-row" aria-labelledby={id}>
+    <motion.article className="work-row" aria-labelledby={id}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "64px 0px" }}
+    >
       <div className="work-art">
         <img src={image} alt={title + ' homepage'} loading="lazy" decoding="async" />
       </div>
@@ -37,6 +42,6 @@ export default function ProjectCard({ project, number }) {
           {project.endpoints?.map(endpoint => <code key={endpoint}>{endpoint}</code>)}
         </details>
       </div>
-    </article>
+    </motion.article>
   );
 }

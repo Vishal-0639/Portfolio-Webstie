@@ -47,31 +47,6 @@ function App() {
     return () => { active = false; };
   }, []);
 
-  // Intersection Observer scroll trigger to set scene active classes
-  useEffect(() => {
-    const sections = document.querySelectorAll('section');
-    const observerOptions = {
-      root: null,
-      threshold: 0,
-      rootMargin: "0px 0px -10% 0px"
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('scene-active');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
       <div className="page-wrapper">

@@ -26,9 +26,9 @@ const Skills = () => {
     <section id="skills">
       <motion.div 
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">SKILLS SUMMARY</span>
@@ -40,10 +40,10 @@ const Skills = () => {
           <motion.div 
             key={catIndex} 
             className="skills-category"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.6, delay: 0.1 * catIndex, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, margin: '48px 0px' }}
+            transition={{ duration: 0.6, delay: 0.055 * catIndex, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -6, transition: { duration: 0.2 } }}
           >
             <h3 className="skills-category-title">{category.category}</h3>
@@ -52,7 +52,7 @@ const Skills = () => {
                 <motion.div 
                   key={skillIndex} 
                   className="skill-item"
-                  whileHover={{ scale: 1.05, borderColor: '#ef4444' }}
+                  whileHover={{ x: 3, scale: 1.03, transition: { duration: .2 } }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <span className="skill-icon-wrapper">

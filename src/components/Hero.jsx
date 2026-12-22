@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useInView, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
@@ -41,23 +41,24 @@ const HERO_WORD = ['V', 'I', 'S', 'H', 'A', 'L'];
 const Hero = ({ theme, toggleTheme, playIntro }) => {
   const { name, heroBgImg } = portfolioData.personalInfo;
   const heroRef = useRef(null);
+  const visible = useInView(heroRef, { margin: '-16px 0px 0px 0px' });
   const reduceMotion = useReducedMotion();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 65, damping: 22 });
-  const smoothY = useSpring(mouseY, { stiffness: 65, damping: 22 });
+  const smoothX = useSpring(mouseX, { stiffness: 135, damping: 23, restDelta: 0.0002 });
+  const smoothY = useSpring(mouseY, { stiffness: 135, damping: 23, restDelta: 0.0002 });
 
   // Opposing 3D parallax & gentle 3D perspective tilt
-  const textParallaxX = useTransform(smoothX, [-0.5, 0.5], [22, -22]);
-  const textParallaxY = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
-  const textRotateY = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
-  const textRotateX = useTransform(smoothY, [-0.5, 0.5], [6, -6]);
+  const textParallaxX = useTransform(smoothX, [-0.5, 0.5], [18, -18]);
+  const textParallaxY = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
+  const textRotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
+  const textRotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
 
-  const portraitParallaxX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const portraitParallaxY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
+  const portraitParallaxX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const portraitParallaxY = useTransform(smoothY, [-0.5, 0.5], [-3, 3]);
 
   const handleMouseMove = (e) => {
-    if (reduceMotion || !heroRef.current) return;
+    if (reduceMotion || e.pointerType !== 'mouse' || window.innerWidth <= 768 || !heroRef.current) return;
     const rect = heroRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -75,8 +76,9 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
       id="home"
       ref={heroRef}
       className="hero-khaled-section"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      data-paused={!visible || undefined}
+      onPointerMove={handleMouseMove}
+      onPointerLeave={handleMouseLeave}
     >
       {/* Layer 0: Atmospheric Dark Crimson Sky + Smooth Drifting Snow/Ember Particles */}
       <div className="hero-cosmic-backdrop" aria-hidden="true">
@@ -169,10 +171,10 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
               '--arrow-angle': `${item.angle}deg`,
               '--arrow-len': `${item.lineLen}px`,
             }}
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.15 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ scale: 1.06 }}
+            transition={{ duration: 0.56, delay: 0.14 + Math.abs(idx - 2.5) * 0.065, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ scale: 1.045, transition: { duration: .2 } }}
           >
             <span className="hero-arrow-label">{item.label}</span>
             <span className="hero-arrow-ray" aria-hidden="true">
@@ -199,11 +201,11 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
               <motion.span
                 key={idx}
                 className="hero-backdrop-char"
-                initial={{ y: 70, opacity: 0, rotateX: 30 }}
+                initial={{ y: 38, opacity: 0, rotateX: 16 }}
                 animate={{ y: 0, opacity: 1, rotateX: 0 }}
                 transition={{
-                  duration: 0.9,
-                  delay: 0.1 + idx * 0.055,
+                  duration: 0.84,
+                  delay: 0.04 + idx * 0.045,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -221,17 +223,15 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
       >
         <motion.div
           className="hero-portrait-float"
-          initial={{ opacity: 0, y: 45, scale: 0.95 }}
+          initial={{ opacity: 0, y: 30, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.img
+          <img
             fetchPriority="high"
             src={heroBgImg || "/hero_sunglasses.png"}
             alt={name}
             className="hero-cutout-img"
-            animate={reduceMotion ? { y: 0 } : { y: [10, 2, 10] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
             onError={(e) => {
               e.target.onerror = null;
               e.target.src = '/hero_portrait.jpg';
@@ -247,7 +247,7 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
             className="hero-left-signature"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.66, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1 className="hero-sig-name">Vishal Dharsan <span>P S</span></h1>
             <p className="hero-sig-role">Software Developer <span>Java &amp; Spring Boot</span></p>
@@ -257,13 +257,13 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
             className="hero-action-links hero-minimal-actions"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.66, delay: 0.30, ease: [0.22, 1, 0.36, 1] }}
           >
             <a href="#projects" className="hero-link-primary">
               View projects <ArrowDown size={16} />
             </a>
             <a href={portfolioData.personalInfo.resumeUrl} download className="hero-link-secondary">
-              Résumé <Download size={16} />
+              Resume <Download size={16} />
             </a>
           </motion.div>
         </div>

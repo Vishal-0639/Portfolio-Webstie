@@ -85,9 +85,9 @@ const Contact = () => {
     <section id="contact">
       <motion.div 
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">GET IN TOUCH</span>
@@ -99,7 +99,7 @@ const Contact = () => {
           className="contact-info"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: '48px 0px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <div>
@@ -166,7 +166,7 @@ const Contact = () => {
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: '48px 0px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           {!canSend ? (

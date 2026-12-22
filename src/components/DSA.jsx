@@ -47,9 +47,9 @@ const DSA = () => {
     <section id="dsa">
       <motion.div 
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">DATA STRUCTURES & ALGORITHMS</span>
@@ -62,7 +62,7 @@ const DSA = () => {
           className="dsa-statement-box"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: '48px 0px' }}
           transition={{ duration: 0.6 }}
         >
           <div className="dsa-statement-icon">
@@ -79,7 +79,7 @@ const DSA = () => {
             className="dsa-leetcode-box"
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-50px' }}
+            viewport={{ once: true, margin: '48px 0px' }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="dsa-leetcode-header">
@@ -115,8 +115,8 @@ const DSA = () => {
                   <div className="leetcode-track">
                     <motion.div 
                       className="leetcode-bar easy-bar" 
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${Math.min(100, (stats.easySolved / 250) * 100)}%` }}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: Math.min(1, stats.easySolved / 250) }}
                       viewport={{ once: true }}
                       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
                     />
@@ -131,8 +131,8 @@ const DSA = () => {
                   <div className="leetcode-track">
                     <motion.div 
                       className="leetcode-bar medium-bar" 
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${Math.min(100, (stats.mediumSolved / 200) * 100)}%` }}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: Math.min(1, stats.mediumSolved / 200) }}
                       viewport={{ once: true }}
                       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
                     />
@@ -147,8 +147,8 @@ const DSA = () => {
                   <div className="leetcode-track">
                     <motion.div 
                       className="leetcode-bar hard-bar" 
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${Math.min(100, (stats.hardSolved / 50) * 100)}%` }}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: Math.min(1, stats.hardSolved / 50) }}
                       viewport={{ once: true }}
                       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
                     />

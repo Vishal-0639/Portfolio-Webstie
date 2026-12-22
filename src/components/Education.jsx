@@ -11,9 +11,9 @@ const Education = () => {
     <section id="education">
       <motion.div 
         className="section-title-container"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '48px 0px' }}
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">ACADEMIC BACKGROUND</span>
@@ -26,7 +26,7 @@ const Education = () => {
           className="qual-image-badge-wrapper"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-50px' }}
+          viewport={{ once: true, margin: '48px 0px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <img loading="lazy"
@@ -49,8 +49,8 @@ const Education = () => {
                 className="timeline-item"
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, margin: '48px 0px' }}
+                transition={{ duration: 0.6, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
               >
                 <div className="timeline-dot"></div>
                 <motion.div 
