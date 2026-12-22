@@ -17,7 +17,7 @@ const About = () => {
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">CREATIVE PORTFOLIO</span>
-        <h2>ABOUT ME</h2>
+        <h2 tabIndex={-1}>ABOUT ME</h2>
       </motion.div>
 
       <div className="about-grid">

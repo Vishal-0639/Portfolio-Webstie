@@ -18,7 +18,7 @@ const NPTELCertifications = () => {
         <div className="section-title-header-row">
           <div>
             <span className="section-subtitle">IIT & SWAYAM CERTIFIED</span>
-            <h2>NPTEL CERTIFICATES</h2>
+            <h2 tabIndex={-1}>NPTEL CERTIFICATES</h2>
           </div>
           <div className="certs-counter-badge">
             <span className="certs-counter-number">{nptelList.length}</span>

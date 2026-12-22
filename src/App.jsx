@@ -57,16 +57,18 @@ function App() {
         <Navbar {...controls} />
         <main>
           <Hero {...controls} introOpen={introOpen} />
-          <Projects />
-          <About />
-          <Skills />
-          <Experience />
-          <Education />
-          <DSA />
-          <NPTELCertifications />
-          <Certifications />
-          <Contact />
-          <ThankYou />
+          <div className="portfolio-sections">
+            <Projects />
+            <About />
+            <Skills />
+            <Experience />
+            <Education />
+            <DSA />
+            <NPTELCertifications />
+            <Certifications />
+            <Contact />
+            <ThankYou />
+          </div>
         </main>
       </div>
     </MotionConfig>

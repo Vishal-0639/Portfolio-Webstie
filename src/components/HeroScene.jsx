@@ -17,6 +17,7 @@ export default function HeroScene({ active, reduceMotion, smoothX, smoothY, onUn
     // Leave the last frame in place behind the intro and while offscreen.
     if (!active) return;
 
+    const home = node.closest('#home');
     const scene = {};
     let frame, previous;
     function render() {
@@ -32,7 +33,10 @@ export default function HeroScene({ active, reduceMotion, smoothX, smoothY, onUn
     }
     function tick(now) {
       frame = requestAnimationFrame(tick);
-      if (!scene.w) return;
+      if (!scene.w || home.hasAttribute('data-leaving')) {
+        previous = undefined;
+        return;
+      }
       // Keep the entrance smooth on phones, then ease off for ambient motion.
       const interval = scene.mobile && elapsed.current > 1.3 ? 1000 / 30 : 1000 / 60;
       const delta = now - (previous ?? now);
@@ -47,10 +51,12 @@ export default function HeroScene({ active, reduceMotion, smoothX, smoothY, onUn
       if (!document.hidden && !reduceMotion) frame = requestAnimationFrame(tick);
     }
     function resize() {
+      if (home.hasAttribute('data-leaving')) return;
       const w = node.clientWidth,
         h = node.clientHeight;
       if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3000000 / (w * h)));
+      // Keep small text crisp on phones and limit full-screen pixel work on laptops.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1600000 / (w * h)));
       if (w === scene.w && h === scene.h && dpr === scene.dpr) return;
       if (node.width !== Math.round(w * dpr)) node.width = Math.round(w * dpr);
       if (node.height !== Math.round(h * dpr)) node.height = Math.round(h * dpr);

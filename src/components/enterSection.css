@@ -1,69 +1,65 @@
-/* Use the gap between sections for the menu without exposing the previous section. */
-#projects, #experience { scroll-margin-top: clamp(2rem, 5vw, 68px); }
+/* The homepage stays behind the destination until the ring clears the viewport. */
+html[data-entering] { scroll-behavior: auto; }
+#home[data-leaving] :is(.hero-crimson-nebula, .hero-cutout-img, .logo-3d-stage) {
+  animation-play-state: paused;
+}
+#home[data-leaving] .hero-render { will-change: transform; }
 
-/* The camera pulls into the selected link. The incoming section is live
-   while the circular opening grows, so its content can animate immediately. */
-html[data-entering] {
-  scroll-behavior: auto;
+#home[data-leaving] {
+  position: sticky;
+  top: var(--pin-top);
+  pointer-events: none;
+}
+#home[data-leaving] + .portfolio-sections {
   --entry-origin: var(--entry-x) var(--entry-y);
-  --entry-timing: 620ms cubic-bezier(.53, .05, .19, 1);
-}
-
-html[data-entering]::view-transition-old(root) {
-  transform-origin: var(--entry-origin);
-  mix-blend-mode: normal;
-  animation: leave-home var(--entry-timing) both;
-}
-html[data-entering]::view-transition-new(root) {
-  mix-blend-mode: normal;
+  --entry-timing: 540ms cubic-bezier(.3,.35,.22,1);
+  background: var(--bg-outer);
   animation: open-section var(--entry-timing) both;
 }
-@keyframes leave-home {
-  to { transform: scale(1.16); opacity: .45; }
-}
 @keyframes open-section {
-  from { clip-path: circle(0 at var(--entry-origin)); }
-  to { clip-path: circle(calc(120px * var(--entry-scale)) at var(--entry-origin)); }
+  from { clip-path: circle(12px at var(--entry-origin)); }
+  to { clip-path: circle(calc(120px * var(--scale)) at var(--entry-origin)); }
 }
-
-/* A small ring in its own layer follows the edge of the opening. */
-html[data-entering] body::before {
+#home[data-leaving] + .portfolio-sections::before {
   content: '';
-  position: fixed;
+  position: absolute;
+  z-index: 5;
   top: calc(var(--entry-y) - 120px);
   left: calc(var(--entry-x) - 120px);
   width: 240px;
   height: 240px;
   pointer-events: none;
-  view-transition-name: entry-ring;
   border-radius: 50%;
-  background: radial-gradient(closest-side, transparent 86%, #ff202025 95%, #fb292b99 99%, #ffb59c);
-  box-shadow: 0 0 0 1px #ff5c53, 0 0 6px #ff17299c;
-}
-html[data-entering]::view-transition-group(entry-ring) { z-index: 1; }
-html[data-entering]::view-transition-new(entry-ring) {
+  background: radial-gradient(closest-side, transparent 88%, #ff20202b 95%, #fb292bc9 98%, #ffb59c 99%, #ff4936);
+  box-shadow: inset 0 0 0 1px #ff5c53, inset 0 0 6px #ff17299c;
   animation: entry-ring var(--entry-timing) both;
 }
 @keyframes entry-ring {
-  from { transform: scale(0); }
-  55% { opacity: 1; }
-  to { transform: scale(var(--entry-scale)); opacity: 0; }
+  from { transform: scale(.1); }
+  50% { opacity: 1; }
+  to { transform: scale(calc(var(--scale) * .995)); opacity: 0; }
 }
 
-/* Different arrivals for the project gallery and the internship timeline. */
+/* The ring already reveals the content. Avoid stacking a second fade on it. */
+section[data-arriving] :is(.section-title-container, .work-row, .jobs > li,
+    .about-title-block, .about-image-badge-wrapper, .skills-category,
+    .nptel-card, .contact-grid > div) {
+  opacity: 1 !important;
+  transform: none !important;
+}
 #projects[data-arriving] .work-row:first-of-type .work-art {
-  animation: project-arrival 560ms 260ms cubic-bezier(.33,.08,.2,1) both;
+  animation: project-arrival 470ms 95ms cubic-bezier(.25,.45,.24,1) both;
   transform-origin: 15% 50%;
 }
 @keyframes project-arrival {
-  from { transform: perspective(950px) rotateY(17deg) translateY(26px) scale(.94); }
+  from { transform: perspective(950px) rotateY(13deg) translateY(17px) scale(.96); }
   to { transform: perspective(950px) rotateY(0deg) translateY(0) scale(1); }
 }
 #experience[data-arriving] .jobs > li::before {
-  animation: timeline-arrival 430ms 350ms ease-out both;
+  animation: timeline-arrival 400ms 190ms ease-out both;
 }
-#experience[data-arriving] .jobs > li:nth-child(2)::before { animation-delay: 485ms; }
-#experience[data-arriving] .jobs > li:nth-child(3)::before { animation-delay: 620ms; }
+#experience[data-arriving] .jobs > li:nth-child(2)::before { animation-delay: 310ms; }
+#experience[data-arriving] .jobs > li:nth-child(3)::before { animation-delay: 430ms; }
 @keyframes timeline-arrival {
   from { transform: scale(.3); }
   45% { transform: scale(1.55); box-shadow: 0 0 0 6px #fb333326, 0 0 20px #fb3333; }

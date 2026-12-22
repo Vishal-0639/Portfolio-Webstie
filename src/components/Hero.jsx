@@ -167,7 +167,7 @@ const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
               <Linkedin size={15} />
             </a>
           )}
-          <a href="#contact" className="btn-nav-hire">
+          <a href="#contact" className="btn-nav-hire" onClick={enterSection}>
             HIRE ME
           </a>
         </div>

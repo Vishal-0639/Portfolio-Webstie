@@ -91,7 +91,7 @@ const Contact = () => {
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">GET IN TOUCH</span>
-        <h2>CONTACT ME</h2>
+        <h2 tabIndex={-1}>CONTACT ME</h2>
       </motion.div>
 
       <div className="contact-grid">

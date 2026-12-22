@@ -42,7 +42,7 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
 
   // Track the first section below the floating bar, including manual scroll.
   useEffect(() => {
-    const sections = [...document.querySelectorAll('main > section[id]')];
+    const sections = [...document.querySelectorAll('main section[id]')];
     const visible = new Set();
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -65,6 +65,11 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
     { label: 'Contact', target: 'contact' }
   ];
 
+  const followLink = event => {
+    if (!showFloatingPill) enterSection(event);
+    setIsMenuOpen(false);
+  };
+
   return (
     <nav
       className={`navbar-floating-wrapper ${showFloatingPill ? 'pill-visible' : 'pill-hero-hidden'}`}
@@ -86,10 +91,7 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
                 href={`#${item.target}`}
                 className="nav-link"
                 aria-current={activeSection === item.target ? 'location' : undefined}
-                onClick={event => {
-                  if (!showFloatingPill) enterSection(event);
-                  setIsMenuOpen(false);
-                }}
+                onClick={followLink}
               >
                 {item.label}
               </a>
@@ -132,7 +134,7 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
 
           <a
             href="#contact"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={followLink}
             className="btn-nav-hire"
           >
             HIRE ME

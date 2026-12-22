@@ -32,7 +32,7 @@ const Skills = () => {
         transition={{ duration: 0.6 }}
       >
         <span className="section-subtitle">SKILLS SUMMARY</span>
-        <h2>TECHNOLOGIES</h2>
+        <h2 tabIndex={-1}>TECHNOLOGIES</h2>
       </motion.div>
 
       <div className="skills-grid">
