@@ -160,6 +160,15 @@
   text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
 }
 
+.navbar-pill .nav-link[aria-current="location"] {
+  color: #ff7075;
+  text-decoration: underline;
+  text-decoration-color: #ef4444;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+[data-theme=light] .navbar-pill .nav-link[aria-current="location"] { color: #b51721; }
+
 .nav-actions {
   display: flex;
   align-items: center;

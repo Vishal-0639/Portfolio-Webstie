@@ -2,10 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Menu, Play, X, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
+import { enterSection } from './enterSection';
 
 const Navbar = ({ theme, toggleTheme, playIntro }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showFloatingPill, setShowFloatingPill] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
   const menuToggle = useRef(null);
   const firstLink = useRef(null);
 
@@ -38,6 +40,22 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
     return () => observer.disconnect();
   }, []);
 
+  // Track the first section below the floating bar, including manual scroll.
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      const id = sections.find(section => visible.has(section))?.id;
+      setActiveSection(id === 'certifications' ? 'nptel' : id);
+    }, { rootMargin: '-116px 0px 0px' });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const menuItems = [
     { label: 'Projects', target: 'projects' },
     { label: 'About', target: 'about' },
@@ -67,7 +85,11 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
                 ref={index === 0 ? firstLink : null}
                 href={`#${item.target}`}
                 className="nav-link"
-                onClick={() => setIsMenuOpen(false)}
+                aria-current={activeSection === item.target ? 'location' : undefined}
+                onClick={event => {
+                  if (!showFloatingPill) enterSection(event);
+                  setIsMenuOpen(false);
+                }}
               >
                 {item.label}
               </a>

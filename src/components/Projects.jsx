@@ -6,7 +6,7 @@ export default function Projects() {
     <section id="projects" aria-labelledby="projects-heading">
       <div className="section-title-container">
         <span className="section-subtitle">Engineering portfolio</span>
-        <h2 id="projects-heading">Selected work</h2>
+        <h2 id="projects-heading" tabIndex={-1}>Selected work</h2>
       </div>
       {portfolioData.projects.map((project, index) => (
         <ProjectCard key={project.id} project={project} number={index + 1} />

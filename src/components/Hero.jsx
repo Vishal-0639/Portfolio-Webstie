@@ -4,6 +4,7 @@ import { ArrowDown, Box, Download, Play, Github, Linkedin, Sun, Moon } from 'luc
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
 import HeroScene from './HeroScene';
+import { enterSection } from './enterSection';
 
 // 55 smoothly falling & swaying particles + 24 twinkling stars (negative delay ensures immediate full-screen presence)
 const DRIFTING_PARTICLES = Array.from({ length: 55 }, (_, i) => {
@@ -178,6 +179,7 @@ const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
           <motion.a
             key={item.target}
             href={'#' + item.target}
+            onClick={enterSection}
             className="hero-arrow-node"
             style={{
               left: item.left,
@@ -277,7 +279,7 @@ const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.66, delay: 0.30, ease: [0.22, 1, 0.36, 1] }}
           >
-            <a href="#projects" className="hero-link-primary">
+            <a href="#projects" className="hero-link-primary" onClick={enterSection}>
               View projects <ArrowDown size={16} />
             </a>
             <a href={portfolioData.personalInfo.resumeUrl} download className="hero-link-secondary">

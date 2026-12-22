@@ -7,7 +7,7 @@ export default function Experience() {
     <section id="experience" aria-labelledby="internships">
       <div className="section-title-container">
         <span className="section-subtitle">Work experience</span>
-        <h2 id="internships">Internships</h2>
+        <h2 id="internships" tabIndex={-1}>Internships</h2>
       </div>
       <ol className="jobs">
         {portfolioData.experience.map(item => (
