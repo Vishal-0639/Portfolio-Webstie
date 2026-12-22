@@ -1,19 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Github, Linkedin, Sun, Moon } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, Play, X, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
 
-const Navbar = () => {
+const Navbar = ({ theme, toggleTheme, playIntro }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showFloatingPill, setShowFloatingPill] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'dark';
-  });
+  const menuToggle = useRef(null);
+  const firstLink = useRef(null);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    if (!isMenuOpen) return;
+    firstLink.current?.focus({ preventScroll: true });
+    const dismiss = event => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuToggle.current?.focus();
+      } else if (event.type === 'pointerdown' && !event.target.closest('.navbar-pill')) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', dismiss);
+    document.addEventListener('pointerdown', dismiss);
+    return () => {
+      document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('pointerdown', dismiss);
+    };
+  }, [isMenuOpen]);
 
   // Show normal floating pill navbar starting from Page 2 (past the Hero section)
   useEffect(() => {
@@ -32,34 +45,12 @@ const Navbar = () => {
     };
   }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const handleNavClick = (e, sectionId) => {
-    e.preventDefault();
-    setIsMenuOpen(false);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offset = 80; // Sticky navbar height
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   const menuItems = [
+    { label: 'Projects', target: 'projects' },
     { label: 'About', target: 'about' },
     { label: 'Skills', target: 'skills' },
-    { label: 'Projects', target: 'projects' },
     { label: 'Experience', target: 'experience' },
-    { label: 'Certificates', target: 'nptel' },
+    { label: 'Certificates', target: 'certifications' },
     { label: 'Contact', target: 'contact' }
   ];
 
@@ -69,18 +60,21 @@ const Navbar = () => {
       aria-label="Primary Navigation"
     >
       <div className="navbar-pill">
-        <a href="#home" className="nav-brand-pill nav-brand-logo-only" onClick={(e) => handleNavClick(e, 'home')} aria-label="Home">
+        <a href="#home" className="nav-brand-pill nav-brand-logo-only" onClick={() => setIsMenuOpen(false)} aria-label="Home">
           <Logo3D size={24} />
         </a>
 
-        {/* Desktop & Mobile Navigation Links */}
-        <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
-          {menuItems.map((item) => (
+        <button type="button" className="mobile-intro intro-button" onClick={() => { setIsMenuOpen(false); playIntro(); }}>
+          <Play size={12} fill="currentColor" /> Play intro
+        </button>
+        <ul id="site-links" className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
+          {menuItems.map((item, index) => (
             <li key={item.target}>
               <a
+                ref={index === 0 ? firstLink : null}
                 href={`#${item.target}`}
                 className="nav-link"
-                onClick={(e) => handleNavClick(e, item.target)}
+                onClick={() => setIsMenuOpen(false)}
               >
                 {item.label}
               </a>
@@ -123,7 +117,7 @@ const Navbar = () => {
 
           <a
             href="#contact"
-            onClick={(e) => handleNavClick(e, 'contact')}
+            onClick={() => setIsMenuOpen(false)}
             className="btn-nav-hire"
           >
             HIRE ME
@@ -132,6 +126,9 @@ const Navbar = () => {
           <button
             className="mobile-menu-toggle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            ref={menuToggle}
+            aria-controls="site-links"
+            aria-expanded={isMenuOpen}
             aria-label="Toggle navigation menu"
           >
             {isMenuOpen ? <X size={20} /> : <Menu size={20} />}

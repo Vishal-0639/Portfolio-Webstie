@@ -1,6 +1,6 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, Github, Linkedin, Sun, Moon } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ArrowDown, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
 
@@ -32,33 +32,16 @@ const ARROW_NAV_ITEMS = [
   { label: 'SKILLS', target: 'skills', left: '29%', top: '11%', angle: 56, lineLen: 48 },
   { label: 'PROJECTS', target: 'projects', left: '43%', top: '6.5%', angle: 82, lineLen: 42 },
   { label: 'EXPERIENCE', target: 'experience', left: '57%', top: '6.5%', angle: 98, lineLen: 42 },
-  { label: 'CERTIFICATES', target: 'nptel', left: '71%', top: '11%', angle: 124, lineLen: 48 },
+  { label: 'CERTIFICATES', target: 'certifications', left: '71%', top: '11%', angle: 124, lineLen: 48 },
   { label: 'CONTACT', target: 'contact', left: '84%', top: '21%', angle: 146, lineLen: 56 },
 ];
 
 const HERO_WORD = ['V', 'I', 'S', 'H', 'A', 'L'];
 
-const Hero = () => {
+const Hero = ({ theme, toggleTheme, playIntro }) => {
   const { name, heroBgImg } = portfolioData.personalInfo;
   const heroRef = useRef(null);
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      setTheme(current);
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    setTheme(next);
-  };
-
+  const reduceMotion = useReducedMotion();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 65, damping: 22 });
@@ -74,7 +57,7 @@ const Hero = () => {
   const portraitParallaxY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
 
   const handleMouseMove = (e) => {
-    if (!heroRef.current) return;
+    if (reduceMotion || !heroRef.current) return;
     const rect = heroRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -85,22 +68,6 @@ const Hero = () => {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
-  };
-
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offset = 84;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
   };
 
   return (
@@ -148,17 +115,10 @@ const Hero = () => {
 
       {/* Page 1 Only: Top Brand Corner + Corner Utility + Radial Arrowed Navigation Fan */}
       <div className="hero-top-corners" aria-label="First Page Header">
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="hero-corner-brand hero-corner-logo-pill"
-          aria-label="Home"
-        >
+        <button type="button" className="hero-corner-brand hero-corner-logo-pill intro-button" onClick={playIntro}>
           <Logo3D size={26} />
-        </a>
+          <Play size={12} fill="currentColor" /> Play intro
+        </button>
 
         <div className="hero-corner-actions">
           <button
@@ -190,14 +150,7 @@ const Hero = () => {
               <Linkedin size={15} />
             </a>
           )}
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('contact');
-            }}
-            className="btn-nav-hire"
-          >
+          <a href="#contact" className="btn-nav-hire">
             HIRE ME
           </a>
         </div>
@@ -206,9 +159,9 @@ const Hero = () => {
       {/* Radial Arrowed Nav Nodes (First Page Only - Desktop) */}
       <nav className="hero-arrow-nav-crown" aria-label="First Page Radial Navigation">
         {ARROW_NAV_ITEMS.map((item, idx) => (
-          <motion.button
+          <motion.a
             key={item.target}
-            type="button"
+            href={'#' + item.target}
             className="hero-arrow-node"
             style={{
               left: item.left,
@@ -216,7 +169,6 @@ const Hero = () => {
               '--arrow-angle': `${item.angle}deg`,
               '--arrow-len': `${item.lineLen}px`,
             }}
-            onClick={() => scrollToSection(item.target)}
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
@@ -227,7 +179,7 @@ const Hero = () => {
               <span className="hero-arrow-shaft"></span>
               <span className="hero-arrow-head"></span>
             </span>
-          </motion.button>
+          </motion.a>
         ))}
       </nav>
 
@@ -274,10 +226,11 @@ const Hero = () => {
           transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.img
+            fetchPriority="high"
             src={heroBgImg || "/hero_sunglasses.png"}
             alt={name}
             className="hero-cutout-img"
-            animate={{ y: [10, 2, 10] }}
+            animate={reduceMotion ? { y: 0 } : { y: [10, 2, 10] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
             onError={(e) => {
               e.target.onerror = null;
@@ -296,8 +249,8 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="hero-sig-name">VISHAL DHARSAN</span>
-            <span className="hero-sig-role">SOFTWARE DEVELOPER • JAVA &amp; SPRING BOOT</span>
+            <h1 className="hero-sig-name">Vishal Dharsan <span>P S</span></h1>
+            <p className="hero-sig-role">Software Developer <span>Java &amp; Spring Boot</span></p>
           </motion.div>
 
           <motion.div
@@ -306,23 +259,12 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
           >
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="hero-link-primary"
-              title="Explore featured projects"
-            >
-              <span>See selected work</span>
-              <ArrowDown size={14} />
-            </button>
-
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="hero-link-secondary"
-              title="Get in touch"
-            >
-              <span>Let's talk</span>
-              <ArrowRight size={14} />
-            </button>
+            <a href="#projects" className="hero-link-primary">
+              View projects <ArrowDown size={16} />
+            </a>
+            <a href={portfolioData.personalInfo.resumeUrl} download className="hero-link-secondary">
+              Résumé <Download size={16} />
+            </a>
           </motion.div>
         </div>
       </div>

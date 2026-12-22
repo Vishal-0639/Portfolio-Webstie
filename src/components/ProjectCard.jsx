@@ -1,125 +1,66 @@
-import React, { useRef } from 'react';
-import { Github, ExternalLink, Sparkles, Clock, Globe } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Github, Milk } from 'lucide-react';
 
-const ProjectCard = ({ project }) => {
-  const { title, description, technologies, image, github, demo, badge } = project;
-  const cardRef = useRef(null);
-  const isLive = Boolean(demo);
-
-  const handleMouseMove = (e) => {
-    const card = cardRef.current;
-    if (!card) return;
-    
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    const rotateX = ((centerY - y) / centerY) * 8; // Max 8 degrees tilt
-    const rotateY = ((x - centerX) / centerX) * 8;
-    
-    card.style.setProperty('--rx', `${rotateX}deg`);
-    card.style.setProperty('--ry', `${rotateY}deg`);
-  };
-
-  const handleMouseLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    
-    card.style.setProperty('--rx', '0deg');
-    card.style.setProperty('--ry', '0deg');
-  };
-
+function DeliveryMap() {
   return (
-    <div 
-      ref={cardRef}
-      className="project-card-3d"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div className="project-card">
-        <div className="project-image-wrapper">
-          <img
-            src={image}
-            alt={title}
-            className="project-img"
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop';
-            }}
-          />
-          <div className="project-image-overlay">
-            {isLive ? (
-              <span className="project-category-badge live-badge">
-                <span className="live-dot-pulse"></span>
-                LIVE DEPLOYED
-              </span>
-            ) : (
-              <span className="project-category-badge dev-badge">
-                <Clock size={11} style={{ display: 'inline', marginRight: '4px', verticalAlign: 'middle', color: '#fbbf24' }} />
-                IN DEVELOPMENT
-              </span>
-            )}
-            {badge && (
-              <span className="project-category-badge internship-badge" style={{ marginLeft: '6px' }}>
-                {badge}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="project-content">
-          <h3 className="project-title">{title}</h3>
-          <p className="project-description">{description}</p>
-          
-          <div className="project-tech-list">
-            {technologies.map((tech, index) => (
-              <span key={index} className="project-tech-tag">
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="project-actions">
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary project-btn"
-                title="View Source Code on GitHub"
-              >
-                <Github size={16} />
-                GitHub
-              </a>
-            )}
-            {isLive ? (
-              <a
-                href={demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary project-btn"
-                title="View Live Demo Deployment"
-              >
-                <Globe size={16} />
-                Live Demo
-              </a>
-            ) : (
-              <span 
-                className="btn project-btn project-btn-dev" 
-                title="Live deployment currently in development"
-              >
-                <Clock size={14} style={{ marginRight: '5px' }} />
-                In Development
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
+    <div className="delivery-map" aria-hidden="true">
+      <svg viewBox="0 0 640 360" fill="none">
+        <defs>
+          <pattern id="street" width="128" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+            <path d="M0 0H128V96H0Z M38 0V96 M38 55H128" stroke="#7195bd" strokeOpacity=".22" strokeWidth="2" />
+          </pattern>
+        </defs>
+        <rect width="640" height="360" fill="url(#street)" />
+        <path d="M-20 240C120 110 230 450 407 253S446 149 672 40" stroke="#225984" strokeWidth="26" opacity=".55" />
+        <path d="M-10 48L42 150L162 89L217 197L129 242L168 319L383 210L333 112L490 32L608 264L521 309L560 385"
+          stroke="#78e4ff" strokeWidth="4" strokeLinejoin="round" />
+        {[[42,150], [162,89], [129,242], [383,210], [490,32], [608,264]].map(([x,y]) =>
+          <circle key={x} cx={x} cy={y} r="7" stroke="#80eaff" strokeWidth="4" fill="#051c3a" />
+        )}
+      </svg>
+      <span><Milk size={36} /> MILZO</span>
     </div>
   );
-};
+}
 
-export default ProjectCard;
+export default function ProjectCard({ project, number }) {
+  const { id, title, description, technologies, image, github, demo, label, study } = project;
+  return (
+    <article className="work-row" aria-labelledby={id}>
+      <div className="work-art">
+        {image ? (
+          <img src={image} alt={title + ' homepage'} loading="lazy" decoding="async" />
+        ) : <DeliveryMap />}
+      </div>
+      <div className="work-info">
+        <div className="work-label">
+          <span>0{number}</span> {label}
+        </div>
+        <h3 id={id}>{title}</h3>
+        <p>{description}</p>
+        <ul className="work-stack" aria-label="Technologies">
+          {technologies.map(tech => <li key={tech}>{tech}</li>)}
+        </ul>
+        <div className="work-links">
+          {demo && (
+            <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={'Live demo of ' + title}>
+              Live demo <ArrowUpRight size={16} />
+            </a>
+          )}
+          <a href={github} target="_blank" rel="noopener noreferrer" aria-label={title + ' on GitHub'}>
+            <Github size={16} /> GitHub
+          </a>
+        </div>
+        <details className="project-notes">
+          <summary aria-label={'Case study for ' + title}>Case study <ChevronDown size={16} /></summary>
+          {study.map(({ heading, text }) => (
+            <div key={heading}>
+              <h4>{heading}</h4>
+              <p>{text}</p>
+            </div>
+          ))}
+          {project.endpoints?.map(endpoint => <code key={endpoint}>{endpoint}</code>)}
+        </details>
+      </div>
+    </article>
+  );
+}

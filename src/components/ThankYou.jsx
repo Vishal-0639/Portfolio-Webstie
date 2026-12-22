@@ -9,8 +9,8 @@ const ThankYou = () => {
   return (
     <section id="thankyou" className="thankyou-section">
       <div className="thankyou-title-block">
-        <h1 className="thankyou-title">THANK YOU</h1>
-        <span className="thankyou-year">2026</span>
+        <h2 className="thankyou-title">THANK YOU</h2>
+        <span className="thankyou-year">{new Date().getFullYear()}</span>
       </div>
 
       <p className="thankyou-subtitle">

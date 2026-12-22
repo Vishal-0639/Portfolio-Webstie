@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Calendar, ExternalLink } from 'lucide-react';
+import { Award, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 
 const Achievements = () => {

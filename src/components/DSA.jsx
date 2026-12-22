@@ -12,35 +12,35 @@ const DSA = () => {
     mediumSolved: 70,
     hardSolved: 8
   });
-  const [isSyncing, setIsSyncing] = useState(true);
+  const [status, setStatus] = useState('Syncing');
 
   useEffect(() => {
-    fetch('https://leetcode-api-pied.vercel.app/user/Vizz76')
-      .then((res) => {
-        if (!res.ok) throw new Error('API server response failed');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6500);
+    let active = true;
+    fetch('https://leetcode-api-pied.vercel.app/user/Vizz76', { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error('Stats unavailable');
         return res.json();
       })
-      .then((data) => {
-        const ac = data?.submitStats?.acSubmissionNum;
-        if (ac && Array.isArray(ac)) {
-          const allCount = ac.find(item => item.difficulty === 'All')?.count;
-          const easyCount = ac.find(item => item.difficulty === 'Easy')?.count;
-          const mediumCount = ac.find(item => item.difficulty === 'Medium')?.count;
-          const hardCount = ac.find(item => item.difficulty === 'Hard')?.count;
-          
-          setStats({
-            solvedProblem: allCount !== undefined ? allCount : stats.solvedProblem,
-            easySolved: easyCount !== undefined ? easyCount : stats.easySolved,
-            mediumSolved: mediumCount !== undefined ? mediumCount : stats.mediumSolved,
-            hardSolved: hardCount !== undefined ? hardCount : stats.hardSolved
-          });
-        }
-        setIsSyncing(false);
+      .then(data => {
+        const rows = data?.submitStats?.acSubmissionNum;
+        const counts = ['All', 'Easy', 'Medium', 'Hard'].map(level =>
+          rows?.find(row => row.difficulty === level)?.count
+        );
+        if (!counts.every(Number.isInteger)) throw new Error('Incomplete stats');
+        if (!active) return;
+        const [solvedProblem, easySolved, mediumSolved, hardSolved] = counts;
+        setStats({ solvedProblem, easySolved, mediumSolved, hardSolved });
+        setStatus('Live');
       })
-      .catch((err) => {
-        console.warn('Syncing live stats failed, preserving fallback stats:', err);
-        setIsSyncing(false);
-      });
+      .catch(() => { if (active) setStatus('Snapshot'); })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      active = false;
+      controller.abort();
+      clearTimeout(timeout);
+    };
   }, []);
 
   return (
@@ -85,11 +85,11 @@ const DSA = () => {
             <div className="dsa-leetcode-header">
               <div className="dsa-leetcode-title-wrapper">
                 <Code size={20} className="dsa-leetcode-icon" />
-                <span className="dsa-leetcode-title">LEETCODE LIVE STATUS</span>
+                <span className="dsa-leetcode-title">LEETCODE</span>
               </div>
               <div className="dsa-leetcode-live-badge">
-                <span className="live-indicator"></span>
-                {isSyncing ? 'SYNCING' : 'LIVE'}
+                {status === 'Live' && <span className="live-indicator" />}
+                {status}
               </div>
             </div>
 

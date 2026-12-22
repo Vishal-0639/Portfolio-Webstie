@@ -1,24 +1,16 @@
-import React from 'react';
 import ProjectCard from './ProjectCard';
 import { portfolioData } from '../portfolioData';
 
-const Projects = () => {
-  const projectList = portfolioData.projects;
-
+export default function Projects() {
   return (
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects-heading">
       <div className="section-title-container">
-        <span className="section-subtitle">PROJECTS</span>
-        <h2>RECAP PROJECTS</h2>
+        <span className="section-subtitle">Engineering portfolio</span>
+        <h2 id="projects-heading">Selected work</h2>
       </div>
-
-      <div className="projects-grid">
-        {projectList.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      {portfolioData.projects.map((project, index) => (
+        <ProjectCard key={project.id} project={project} number={index + 1} />
+      ))}
     </section>
   );
-};
-
-export default Projects;
+}

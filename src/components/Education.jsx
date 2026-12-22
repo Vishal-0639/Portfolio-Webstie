@@ -29,7 +29,7 @@ const Education = () => {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <img
+          <img loading="lazy"
             src={aboutImg || profileImg || "/about_portrait.jpg"}
             alt="Education portrait"
             className="qual-portrait-img"

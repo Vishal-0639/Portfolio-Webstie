@@ -17,6 +17,8 @@ const Contact = () => {
   
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
+  const canSend = Boolean(emailjsServiceId && emailjsTemplateId && emailjsPublicKey);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleChange = (e) => {
@@ -51,24 +53,9 @@ const Contact = () => {
     e.preventDefault();
     if (!validate()) return;
 
+    if (!canSend || isSubmitting) return;
+    setSendFailed(false);
     setIsSubmitting(true);
-
-    if (!emailjsServiceId || !emailjsTemplateId || !emailjsPublicKey) {
-      console.warn("EmailJS credentials are not set in .env. Simulating success state.");
-      
-      setTimeout(() => {
-        setIsSuccess(true);
-        setIsSubmitting(false);
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          message: ''
-        });
-      }, 1000);
-      return;
-    }
-
     const templateParams = {
       from_name: formData.name,
       from_email: formData.email,
@@ -88,10 +75,7 @@ const Contact = () => {
           message: ''
         });
       })
-      .catch((err) => {
-        console.error('EmailJS Error:', err);
-        alert("Failed to deliver message via EmailJS. Please verify Service IDs, Template keys, and Public Keys.");
-      })
+      .catch(() => setSendFailed(true))
       .finally(() => {
         setIsSubmitting(false);
       });
@@ -121,7 +105,7 @@ const Contact = () => {
           <div>
             <h3 className="contact-info-title">Let's Connect</h3>
             <p className="contact-info-text">
-              I'm always interested in learning, building, and connecting with people working on interesting software problems. Feel free to reach out via email, social links, or the form.
+              I’m interested in Java, Spring Boot and full-stack development. Get in touch about internships, projects or a technical question.
             </p>
           </div>
 
@@ -185,7 +169,13 @@ const Contact = () => {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          {isSuccess ? (
+          {!canSend ? (
+            <div className="contact-form">
+              <h3>Email me directly</h3>
+              <p>Tell me about the role or project and how I can help.</p>
+              <a href={'mailto:' + email}>{email}</a>
+            </div>
+          ) : isSuccess ? (
             <motion.div 
               className="contact-form form-success-state"
               initial={{ opacity: 0, scale: 0.9 }}
@@ -195,7 +185,7 @@ const Contact = () => {
               <div className="form-success-icon-wrapper">
                 <CheckCircle2 size={36} />
               </div>
-              <h3 className="form-success-title" style={{ color: '#ef4444' }}>Message Sent!</h3>
+              <h3 role="status" className="form-success-title" style={{ color: '#ef4444' }}>Message Sent!</h3>
               <p className="form-success-text" style={{ color: 'var(--text-main)' }}>
                 Thank you for reaching out. Your message has been sent successfully. I'll get back to you as soon as possible.
               </p>
@@ -217,6 +207,9 @@ const Contact = () => {
                   <input
                     type="text"
                     id="name"
+                    required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
@@ -224,7 +217,7 @@ const Contact = () => {
                     placeholder="Your Name"
                     style={errors.name ? { borderColor: '#ef4444' } : {}}
                   />
-                  {errors.name && <span style={{ color: '#ef4444', fontSize: '0.8rem' }}>{errors.name}</span>}
+                  {errors.name && <span id="name-error" role="alert" style={{ color: '#ef4444', fontSize: '0.8rem' }}>{errors.name}</span>}
                 </div>
 
                 <div className="form-group">
@@ -232,6 +225,9 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
+                    required
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -239,7 +235,7 @@ const Contact = () => {
                     placeholder="your.email@example.com"
                     style={errors.email ? { borderColor: '#ef4444' } : {}}
                   />
-                  {errors.email && <span style={{ color: '#ef4444', fontSize: '0.8rem' }}>{errors.email}</span>}
+                  {errors.email && <span id="email-error" role="alert" style={{ color: '#ef4444', fontSize: '0.8rem' }}>{errors.email}</span>}
                 </div>
               </div>
 
@@ -260,6 +256,9 @@ const Contact = () => {
                 <label htmlFor="message" className="form-label">Message</label>
                 <textarea
                   id="message"
+                  required
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "message-error" : undefined}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -267,7 +266,7 @@ const Contact = () => {
                   placeholder="Your Message..."
                   style={errors.message ? { borderColor: '#ef4444' } : {}}
                 ></textarea>
-                {errors.message && <span style={{ color: '#ef4444', fontSize: '0.8rem' }}>{errors.message}</span>}
+                {errors.message && <span id="message-error" role="alert" style={{ color: '#ef4444', fontSize: '0.8rem' }}>{errors.message}</span>}
               </div>
 
               <motion.button
@@ -286,6 +285,11 @@ const Contact = () => {
                   </>
                 )}
               </motion.button>
+              {sendFailed && (
+                <p role="alert">
+                  Your message couldn’t be sent. Please try again or email <a href={'mailto:' + email}>{email}</a>.
+                </p>
+              )}
             </form>
           )}
         </motion.div>

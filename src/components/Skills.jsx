@@ -1,7 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import * as Icons from 'lucide-react';
+import {
+  Code2, Code, FileJson, Cpu, Layers, Globe, Palette, Smartphone, Database,
+  Play, GitBranch, Send, FileText, HelpCircle
+} from 'lucide-react';
 import { portfolioData } from '../portfolioData';
+
+const Icons = {
+  Code2, Code, FileJson, Cpu, Layers, Globe, Palette, Smartphone, Database,
+  Play, GitBranch, Send, FileText, HelpCircle
+};
 
 const DynamicIcon = ({ name, size = 18, className = '' }) => {
   const IconComponent = Icons[name];

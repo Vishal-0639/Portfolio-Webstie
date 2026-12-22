@@ -101,14 +101,14 @@ export const portfolioData = {
       role: "Web Development Intern",
       company: "Nexvra Solutions",
       period: "11 Oct 2026 – 10 Nov 2026",
-      details: "Completed a Web Development internship, gaining practical exposure through assigned, project-based learning. Demonstrated team collaboration, communication, and problem-solving skills on assigned projects.",
+      details: "I worked on assigned web development projects with a team, sharing progress and working through implementation issues together.",
       tags: ["Web Development", "Project-Based Learning", "Teamwork", "Problem Solving"]
     },
     {
       role: "Project Intern Trainee, Full Stack Development",
       company: "KNITE INFOTECH",
       period: "June – July 2026",
-      details: "Engineered core modules for the MILZO (Milk Delivery Management System) and client applications, developing RESTful APIs, database schemas, and responsive UI components as part of an agile development team. Used Git for collaborative version control and sprint tracking.",
+      details: "I built REST APIs, database schemas and responsive screens for MILZO, a milk delivery management system, and other client applications.",
       tags: ["Full-Stack Development", "MILZO Project", "REST APIs", "Git & Collaboration", "Java & Spring Boot"],
       projectLink: "https://github.com/Vishal-0639/MILZO",
       projectName: "MILZO"
@@ -117,7 +117,7 @@ export const portfolioData = {
       role: "Frontend Development Intern",
       company: "CubeNSolutions",
       period: "May – June 2026",
-      details: "Built responsive UI components using JavaScript, HTML, and CSS for ongoing frontend projects. Focused on clean, semantic markup and consistent styling for a smooth cross-device experience. Recognized for strong teamwork and a proactive approach to problem-solving throughout the internship.",
+      details: "I built responsive components in HTML, CSS and JavaScript, using semantic markup and consistent styling across screen sizes.",
       tags: ["Frontend Development", "JavaScript", "HTML & CSS", "Responsive UI"]
     }
   ],
@@ -125,24 +125,45 @@ export const portfolioData = {
     {
       id: "health-coach",
       title: "Health Coach Application System",
-      description: "A complete backend-driven application system for managing users, health coaches, onboarding applications, document verification, and client reviews, secured with JWT authentication.",
-      technologies: ["Java", "Spring Boot", "REST APIs", "JWT", "MySQL"],
+      label: "Live application",
+      description: "Coaches submit an application and upload their credentials. Reviewers check the documents and record a decision, and applicants can follow their progress.",
+      technologies: ["Java", "Spring Boot", "JWT", "MySQL"],
       image: "/projects/health_coach.jpg",
       github: "https://github.com/Vishal-0639/Health-Coach-Application-System",
       demo: "https://health-coach-application-system.vercel.app",
-      status: "live",
-      details: "Backend system automating onboarding, evaluation, and notification workflows across User, Application, Document, and Review modules."
+      study: [
+        { heading: "The challenge", text: "One coach can submit multiple documents. A reviewer needs to see each file alongside the application it supports." },
+        { heading: "Backend design", text: "I used the application ID to connect uploads and reviews. Separate Spring Boot controllers handle multipart files and review decisions. Applicants can retrieve their own applications and mark notifications as read." },
+        { heading: "API examples", text: "These routes follow an application from submission through review." }
+      ],
+      endpoints: ["POST /applications", "POST /documents/application/{applicationId}", "POST /reviews/application/{applicationId}", "GET /applications/my"]
+    },
+    {
+      id: "milzo",
+      title: "MILZO",
+      label: "Internship · Knite Infotech",
+      description: "A milk delivery management system I worked on during my full-stack internship. I contributed to the database schema, REST endpoints and responsive screens.",
+      technologies: ["Java", "Spring Boot", "REST APIs", "Git"],
+      github: "https://github.com/Vishal-0639/MILZO",
+      study: [
+        { heading: "The challenge", text: "How do you keep delivery records consistent from the database to the client screen?" },
+        { heading: "My contribution", text: "I worked across the database, Spring Boot services and client interface. That meant deciding which fields to store, how the API should expose them and how to display them on smaller screens." },
+        { heading: "Team workflow", text: "I collaborated with the development team in sprints and used Git to share changes to the application modules." }
+      ]
     },
     {
       id: "resuforge-ai",
       title: "ResuForge AI",
-      description: "An AI-powered ATS Resume Builder web application designed to help users create professional, ATS-friendly resumes with intelligent optimization and clean formatting.",
-      technologies: ["React", "Vite", "Java", "Spring Boot", "PostgreSQL"],
+      label: "In development",
+      description: "A résumé builder for job seekers who want to tailor their experience to a role while keeping the document easy for applicant tracking systems to read.",
+      technologies: ["React", "Vite"],
       image: "/projects/resuforge.jpg",
       github: "https://github.com/Vishal-0639/ResuForge-AI",
-      demo: "",
-      status: "in-development",
-      details: "Currently in active development: full-stack ATS resume builder combining a modern React/Vite editor with planned Java, Spring Boot, and PostgreSQL backend services."
+      study: [
+        { heading: "The challenge", text: "Changing résumé content for each application can mean repeating the same formatting work." },
+        { heading: "Current focus", text: "I’m building the editor in React and Vite. My goal is to let people revise their experience without rebuilding the layout each time." },
+        { heading: "Planned work", text: "The next steps are a Java and Spring Boot service, PostgreSQL storage and AI suggestions for tailoring résumé text." }
+      ]
     }
   ],
   dsa: {
@@ -160,6 +181,7 @@ export const portfolioData = {
   certifications: [
     {
       title: "AWS Networking Basics",
+      featured: true,
       issuer: "AWS Training & Certification",
       date: "Jul 2026",
       url: ""
@@ -172,6 +194,7 @@ export const portfolioData = {
     },
     {
       title: "Database Structures and Management with MySQL",
+      featured: true,
       issuer: "Meta (via Coursera)",
       date: "Apr 2025",
       url: "https://coursera.org/verify/5U220UQOTJLK"
@@ -202,12 +225,14 @@ export const portfolioData = {
     },
     {
       title: "Oracle Java Foundations",
+      featured: true,
       issuer: "Oracle",
       date: "Aug 2026",
       url: ""
     },
     {
       title: "Data Structures and Algorithms",
+      featured: true,
       issuer: "Infosys Springboard",
       date: "Feb 2025",
       url: "https://verify.onwingspan.com"

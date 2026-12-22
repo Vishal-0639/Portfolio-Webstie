@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
-import Preloader from './components/Preloader';
+import { MotionConfig } from 'framer-motion';
+import IntroPlayer from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,21 +10,40 @@ import Experience from './components/Experience';
 import Education from './components/Education';
 import DSA from './components/DSA';
 import Certifications from './components/Certifications';
-import NPTELCertifications from './components/NPTELCertifications';
 import Contact from './components/Contact';
 import ThankYou from './components/ThankYou';
 import CustomCursor from './components/CustomCursor';
 import './App.css';
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [introOpen, setIntroOpen] = useState(false);
+  const controls = {
+    theme,
+    toggleTheme: () => setTheme(current => current === 'dark' ? 'light' : 'dark'),
+    playIntro: () => setIntroOpen(true),
+  };
 
-  // Force scroll to top on initial page load / refresh
   useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const target = document.getElementById(hash === 'nptel' ? 'certifications' : hash);
+    if (!target) return;
+    // The title font can change line wrapping throughout this long page.
+    target.scrollIntoView({ behavior: 'instant' });
+    const start = window.scrollY;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active && window.scrollY === start && window.location.hash === '#' + hash) {
+        target.scrollIntoView({ behavior: 'instant' });
+      }
+    });
+    return () => { active = false; };
   }, []);
 
   // Intersection Observer scroll trigger to set scene active classes
@@ -32,7 +51,7 @@ function App() {
     const sections = document.querySelectorAll('section');
     const observerOptions = {
       root: null,
-      threshold: 0.1,
+      threshold: 0,
       rootMargin: "0px 0px -10% 0px"
     };
 
@@ -40,6 +59,7 @@ function App() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('scene-active');
+          observer.unobserve(entry.target);
         }
       });
     }, observerOptions);
@@ -51,30 +71,20 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handlePreloaderComplete = () => {
-    setIsLoading(false);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  };
-
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
       <div className="page-wrapper">
-        {/* Welcome Preloader Screen */}
-        <AnimatePresence mode="wait">
-          {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
-        </AnimatePresence>
-
+        {introOpen && <IntroPlayer onClose={() => setIntroOpen(false)} />}
         <CustomCursor />
-        <Navbar />
-        <main style={{ display: 'flex', flexDirection: 'column', gap: '7rem', paddingBottom: '0' }}>
-          <Hero />
+        <Navbar {...controls} />
+        <main>
+          <Hero {...controls} />
+          <Projects />
           <About />
           <Skills />
-          <Projects />
           <Experience />
           <Education />
           <DSA />
-          <NPTELCertifications />
           <Certifications />
           <Contact />
           <ThankYou />

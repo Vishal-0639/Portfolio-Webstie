@@ -29,10 +29,10 @@ const About = () => {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h1 className="about-huge-header">
+          <h3 className="about-huge-header">
             HELLO, I'M <br />
             {name}
-          </h1>
+          </h3>
           <div className="about-text">
             {description.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
@@ -48,7 +48,7 @@ const About = () => {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          <img
+          <img loading="lazy"
             src={aboutImg || profileImg || "/about_portrait.jpg"}
             alt={`${name} portrait`}
             className="about-portrait-img"
