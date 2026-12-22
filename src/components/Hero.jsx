@@ -1,8 +1,9 @@
-import React, { useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowDown, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
+import { ArrowDown, Box, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
+import HeroScene from './HeroScene';
 
 // 55 smoothly falling & swaying particles + 24 twinkling stars (negative delay ensures immediate full-screen presence)
 const DRIFTING_PARTICLES = Array.from({ length: 55 }, (_, i) => {
@@ -38,8 +39,14 @@ const ARROW_NAV_ITEMS = [
 
 const HERO_WORD = ['V', 'I', 'S', 'H', 'A', 'L'];
 
-const Hero = ({ theme, toggleTheme, playIntro }) => {
+const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
   const { name, heroBgImg } = portfolioData.personalInfo;
+  const [show3D, setShow3D] = useState(true);
+  const [available, setAvailable] = useState(true);
+  const unavailable = useCallback(() => {
+    setAvailable(false);
+    setShow3D(false);
+  }, []);
   const heroRef = useRef(null);
   const visible = useInView(heroRef, { margin: '-16px 0px 0px 0px' });
   const reduceMotion = useReducedMotion();
@@ -75,7 +82,7 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
     <section
       id="home"
       ref={heroRef}
-      className="hero-khaled-section"
+      className={show3D ? 'hero-khaled-section hero-spatial' : 'hero-khaled-section'}
       data-paused={!visible || undefined}
       onPointerMove={handleMouseMove}
       onPointerLeave={handleMouseLeave}
@@ -84,8 +91,8 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
       <div className="hero-cosmic-backdrop" aria-hidden="true">
         <div className="hero-crimson-nebula" />
         <div className="hero-horizon-glow" />
-        <div className="hero-orbital-ring" />
-        {DRIFTING_PARTICLES.map((p) => (
+        {!show3D && <div className="hero-orbital-ring" />}
+        {!show3D && DRIFTING_PARTICLES.map((p) => (
           <span
             key={p.id}
             className={`hero-star-particle ${p.crimson ? 'is-crimson' : ''}`}
@@ -100,7 +107,7 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
             }}
           />
         ))}
-        {TWINKLING_STARS.map((s) => (
+        {!show3D && TWINKLING_STARS.map((s) => (
           <span
             key={s.id}
             className={`hero-twinkle-star ${s.crimson ? 'is-crimson' : ''}`}
@@ -114,6 +121,13 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
           />
         ))}
       </div>
+
+      {available && (
+        <button className="hero-mode" type="button" aria-label="3D effects"
+          aria-pressed={show3D} onClick={() => setShow3D(value => !value)}>
+          <Box size={15} aria-hidden="true" /> 3D {show3D ? 'On' : 'Off'}
+        </button>
+      )}
 
       {/* Page 1 Only: Top Brand Corner + Corner Utility + Radial Arrowed Navigation Fan */}
       <div className="hero-top-corners" aria-label="First Page Header">
@@ -167,9 +181,9 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
             className="hero-arrow-node"
             style={{
               left: item.left,
-              top: item.top,
+              '--node-top': item.top,
               '--arrow-angle': `${item.angle}deg`,
-              '--arrow-len': `${item.lineLen}px`,
+              '--node-length': `${item.lineLen}px`,
             }}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -185,36 +199,40 @@ const Hero = ({ theme, toggleTheme, playIntro }) => {
         ))}
       </nav>
 
-      {/* Layer 1: Centered 3D Extruded Typography Behind Portrait */}
-      <div className="hero-backdrop-word-wrapper" aria-hidden="true">
-        <motion.div
-          className="hero-backdrop-3d-stage"
-          style={{
-            x: textParallaxX,
-            y: textParallaxY,
-            rotateX: textRotateX,
-            rotateY: textRotateY,
-          }}
-        >
-          <div className="hero-backdrop-word">
-            {HERO_WORD.map((char, idx) => (
-              <motion.span
-                key={idx}
-                className="hero-backdrop-char"
-                initial={{ y: 38, opacity: 0, rotateX: 16 }}
-                animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                transition={{
-                  duration: 0.84,
-                  delay: 0.04 + idx * 0.045,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+      {show3D ? (
+        <HeroScene active={visible && !introOpen} reduceMotion={reduceMotion}
+          smoothX={smoothX} smoothY={smoothY} onUnavailable={unavailable} />
+      ) : (
+        <div className="hero-backdrop-word-wrapper" aria-hidden="true">
+          <motion.div
+            className="hero-backdrop-3d-stage"
+            style={{
+              x: textParallaxX,
+              y: textParallaxY,
+              rotateX: textRotateX,
+              rotateY: textRotateY,
+            }}
+          >
+            <div className="hero-backdrop-word">
+              {HERO_WORD.map((char, idx) => (
+                <motion.span
+                  key={idx}
+                  className="hero-backdrop-char"
+                  initial={{ y: 38, opacity: 0, rotateX: 16 }}
+                  animate={{ y: 0, opacity: 1, rotateX: 0 }}
+                  transition={{
+                    duration: 0.84,
+                    delay: 0.04 + idx * 0.045,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       {/* Layer 2: Centered Animated Portrait Cutout Solidly Grounded at Bottom */}
       <motion.div

@@ -56,7 +56,7 @@ function App() {
         <CustomCursor />
         <Navbar {...controls} />
         <main>
-          <Hero {...controls} />
+          <Hero {...controls} introOpen={introOpen} />
           <Projects />
           <About />
           <Skills />
