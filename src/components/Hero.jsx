@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowDown, Box, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
+import { ArrowDown, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
 import HeroScene from './HeroScene';
@@ -43,11 +43,7 @@ const HERO_WORD = ['V', 'I', 'S', 'H', 'A', 'L'];
 const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
   const { name, heroBgImg } = portfolioData.personalInfo;
   const [show3D, setShow3D] = useState(true);
-  const [available, setAvailable] = useState(true);
-  const unavailable = useCallback(() => {
-    setAvailable(false);
-    setShow3D(false);
-  }, []);
+  const unavailable = useCallback(() => setShow3D(false), []);
   const heroRef = useRef(null);
   const visible = useInView(heroRef, { margin: '-16px 0px 0px 0px' });
   const reduceMotion = useReducedMotion();
@@ -122,13 +118,6 @@ const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
           />
         ))}
       </div>
-
-      {available && (
-        <button className="hero-mode" type="button" aria-label="3D effects"
-          aria-pressed={show3D} onClick={() => setShow3D(value => !value)}>
-          <Box size={15} aria-hidden="true" /> 3D {show3D ? 'On' : 'Off'}
-        </button>
-      )}
 
       {/* Page 1 Only: Top Brand Corner + Corner Utility + Radial Arrowed Navigation Fan */}
       <div className="hero-top-corners" aria-label="First Page Header">
