@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowDown, Download, Play, Github, Linkedin, Sun, Moon } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
 import HeroScene from './HeroScene';
@@ -40,7 +40,7 @@ const ARROW_NAV_ITEMS = [
 
 const HERO_WORD = ['V', 'I', 'S', 'H', 'A', 'L'];
 
-const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
+const Hero = ({ theme, toggleTheme }) => {
   const { name, heroBgImg } = portfolioData.personalInfo;
   const [show3D, setShow3D] = useState(true);
   const unavailable = useCallback(() => setShow3D(false), []);
@@ -121,10 +121,9 @@ const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
 
       {/* Page 1 Only: Top Brand Corner + Corner Utility + Radial Arrowed Navigation Fan */}
       <div className="hero-top-corners" aria-label="First Page Header">
-        <button type="button" className="hero-corner-brand hero-corner-logo-pill intro-button" onClick={playIntro}>
+        <a href="#home" className="hero-corner-brand" aria-label="Home">
           <Logo3D size={26} />
-          <Play size={12} fill="currentColor" /> Play intro
-        </button>
+        </a>
 
         <div className="hero-corner-actions">
           <button
@@ -191,7 +190,7 @@ const Hero = ({ theme, toggleTheme, playIntro, introOpen }) => {
       </nav>
 
       {show3D ? (
-        <HeroScene active={visible && !introOpen} reduceMotion={reduceMotion}
+        <HeroScene active={visible} reduceMotion={reduceMotion}
           smoothX={smoothX} smoothY={smoothY} onUnavailable={unavailable} />
       ) : (
         <div className="hero-backdrop-word-wrapper" aria-hidden="true">

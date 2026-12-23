@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
-import IntroPlayer from './components/Preloader';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -18,11 +17,9 @@ import './App.css';
 
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
-  const [introOpen, setIntroOpen] = useState(false);
   const controls = {
     theme,
     toggleTheme: () => setTheme(current => current === 'dark' ? 'light' : 'dark'),
-    playIntro: () => setIntroOpen(true),
   };
 
   useEffect(() => {
@@ -50,13 +47,10 @@ function App() {
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
       <div className="page-wrapper">
-        <AnimatePresence>
-          {introOpen && <IntroPlayer onClose={() => setIntroOpen(false)} />}
-        </AnimatePresence>
         <CustomCursor />
         <Navbar {...controls} />
         <main>
-          <Hero {...controls} introOpen={introOpen} />
+          <Hero {...controls} />
           <div className="portfolio-sections">
             <Projects />
             <About />

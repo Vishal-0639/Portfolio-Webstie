@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, Play, X, Github, Linkedin, Sun, Moon } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../portfolioData';
 import Logo3D from './Logo3D';
 import { enterSection } from './enterSection';
 
-const Navbar = ({ theme, toggleTheme, playIntro }) => {
+const Navbar = ({ theme, toggleTheme }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showFloatingPill, setShowFloatingPill] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
@@ -80,9 +80,6 @@ const Navbar = ({ theme, toggleTheme, playIntro }) => {
           <Logo3D size={24} />
         </a>
 
-        <button type="button" className="mobile-intro intro-button" onClick={() => { setIsMenuOpen(false); playIntro(); }}>
-          <Play size={12} fill="currentColor" /> Play intro
-        </button>
         <ul id="site-links" className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
           {menuItems.map((item, index) => (
             <li key={item.target}>

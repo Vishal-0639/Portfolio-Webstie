@@ -14,7 +14,7 @@ export default function HeroScene({ active, reduceMotion, smoothX, smoothY, onUn
       return;
     }
 
-    // Leave the last frame in place behind the intro and while offscreen.
+    // Keep the last frame while the hero is offscreen.
     if (!active) return;
 
     const home = node.closest('#home');
